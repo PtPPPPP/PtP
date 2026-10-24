@@ -6,7 +6,7 @@
 
 紧凑的技术个人介绍与编辑式作品目录。参考 [Paco Coursey](https://paco.me/) 的内容层级、[Emil Kowalski](https://emilkowal.ski/) 的文字密度和 [Olivier Larose](https://www.olivierlarose.com/) 的项目索引方法，不复刻它们的页面。
 
-首页按身份、精选项目、学习方向、文章、联系方式顺序阅读。中文姓名 30–32px，英文姓名为辅助信息；取消巨大英文页名、黑底主项目横幅与大字号页脚。没有确认的真实项目图片时只使用排版。
+首页按身份、精选项目、学习方向、联系方式顺序阅读，文章通过导航中的“文章”入口访问。中文姓名 30–32px，英文姓名为辅助信息；取消巨大英文页名、黑底主项目横幅与大字号页脚。没有确认的真实项目图片时只使用排版。
 
 规则集中在 `src/app/globals.css`：主内容 960px、阅读栏 680px、媒体上限 1120px；全站共用标签列、边距与正文尺度。作品目录的标题、说明与技术栈集中在主列，分类、状态和已知年份进入辅助列。中文页名 28px，项目标题 21–26px，正文 15px；蓝色用于链接、选中态与焦点，反馈时长 150ms。
 
@@ -58,6 +58,10 @@ src/test/                  单元测试与关键页面渲染测试
 ```
 
 ## 新增项目
+
+首页精选按 SNN、SIGNAL-HUNT、OKX、Diamond Track Atlas（stdm）的顺序展示，分别突出 AI 应用、桌面应用可靠性、量化研究工程和可溯源数据可视化。其他项目继续保留在作品索引中；精选由 `src/data/projects.ts` 的 `featured` 字段控制，顺序沿用数组顺序。
+
+这四项的介绍依据各自 GitHub README 整理与核对（2026-10-24）。SNN 保留原详情路径 `/projects/snn-community-website`，OKX 新增 `/projects/okx`，仅介绍研究、回测与受控模拟盘能力。项目时间、截图和未确认的个人分工仍待补充。
 
 1. 在 `src/data/projects.ts` 的 `projects` 数组中新增一个完整对象。
 2. `slug` 使用唯一的小写英文和连字符，例如 `robot-vision-demo`。

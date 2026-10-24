@@ -15,10 +15,210 @@ export const projectCategories: Array<"全部" | ProjectCategory> = [
   "具身智能与机器人",
   "AIoT 与自动化",
   "Web 与产品开发",
+  "量化与系统工程",
   "交互与视觉设计",
 ];
 
 export const projects: Project[] = [
+  {
+    slug: "snn-community-website",
+    title: "SNN AI 工作台与交互实验室",
+    subtitle: "连接流式对话、Agent 文件工作区与强化学习教学实验",
+    description:
+      "集成流式对话、Agent 文件工作区与 PPO 火箭回收实验的 AI 应用，采用独立 AI 服务和网关，支持会话恢复与受限文档编辑。",
+    category: "AI 与计算机视觉",
+    tags: ["AI Agent", "全栈开发", "强化学习可视化"],
+    technologies: [
+      "React",
+      "TypeScript",
+      "Vinext",
+      "Cloudflare Workers",
+      "Node.js",
+      "Playwright",
+    ],
+    status: "mvp",
+    featured: true,
+    evidenceReady: false,
+    year: "时间待补充",
+    github: "https://github.com/PtPPPPP/snn",
+    demo: "https://snnai.cn",
+    background:
+      "SNN 从学生科技社团的公开入口扩展为 AI 工作台与交互实验室，将社团项目、AI 对话、文件处理和强化学习教学集中呈现。",
+    problem:
+      "如何把模型与 Agent 能力接入可用的网页产品，处理流式响应、会话恢复和文件权限，同时让强化学习的推理与训练过程可以交互观察。",
+    features: [
+      "流式回答、停止生成、历史记录与会话恢复",
+      "按服务能力开放深度思考、联网搜索和 Agent 模式",
+      "文件上传、预览、下载与受限编辑工作区",
+      "DOCX 段内文字修改与 XLSX 已有数据单元格更新",
+      "Markdown、代码块与 KaTeX 数学公式渲染",
+      "浏览器端 PPO 火箭回收、推理观察与训练记录展示",
+    ],
+    architecture: [
+      "React 与 TypeScript 构建界面，采用 Next.js 路由约定与 Vinext / Vite 构建",
+      "Cloudflare Workers 与静态资源托管网站，AI Node 与网关独立部署",
+      "SNN API 封装模型与 Agent 能力，DeepSeek Harness 提供底层 Agent 运行时",
+      "文件工具按文档类型与权限限制操作，前端不直接连接内部运行时",
+      "火箭实验在浏览器中运行公开 PPO 权重与物理计算，训练页读取真实训练记录",
+    ],
+    responsibilities: ["品牌视觉设计", "响应式前端开发"],
+    highlights: [
+      "界面依据后端能力状态启用功能，避免把静态示例当作实时服务结果",
+      "Agent 文件工作区串联预览、检查与修改，公开接口不开放任意 Shell 执行",
+      "用交互实验展示模型输入、神经元计算与油门输出，并区分真实 PPO 记录与简化教学实验",
+    ],
+    challenges: [
+      {
+        problem:
+          "网站、模型服务和 Agent 运行时独立运行，前端需要准确反映可用能力。",
+        solution:
+          "通过独立 API 与网关隔离服务边界，按接口返回的能力状态开放功能，模型凭据保留在服务端。",
+      },
+    ],
+    nextSteps: [
+      "补充 AI 工作台与文件编辑的实际演示",
+      "补充项目时间与各模块个人工作边界",
+    ],
+    limitations: [
+      "AI 与 Agent 能力依赖独立服务配置，网站可访问不代表模型服务已就绪",
+      "文档编辑限于已支持的文本和数据操作，不提供通用 Office 排版编辑",
+      "火箭实验用于仿真与教学，不代表真实控制系统或稳定着陆能力",
+    ],
+  },
+  {
+    slug: "signal-hunt",
+    title: "SIGNAL-HUNT",
+    subtitle: "面向线下展会的本地优先抽奖与活动控制系统",
+    description:
+      "基于 Electron 与 IndexedDB 的现场抽奖系统，通过结果先落库、库存校验与会话恢复保障流程一致性，支持展示屏、管理端和抽奖审计。",
+    category: "Web 与产品开发",
+    tags: ["桌面应用", "本地优先", "状态恢复"],
+    technologies: [
+      "Electron",
+      "React",
+      "TypeScript",
+      "Dexie",
+      "IndexedDB",
+      "Vitest",
+    ],
+    status: "mvp",
+    featured: true,
+    evidenceReady: false,
+    year: "时间待补充",
+    github: "https://github.com/PtPPPPP/SIGNAL-HUNT",
+    demo: getSignalHuntUrl(),
+    admin: getSignalHuntAdminUrl(),
+    background:
+      "线下展会需要在网络不稳定时继续完成抽奖、库存管理与记录留存。项目将核心数据保存在本机，并为访客展示屏与管理员控制端提供独立界面。",
+    problem:
+      "如何避免动画播放期间刷新或退出造成重复抽奖、重复扣减库存，并让管理员能够恢复流程、核查记录和备份活动数据。",
+    features: [
+      "访客展示屏与管理员控制端",
+      "活动、奖品库存、有效权重和发奖节奏管理",
+      "抽奖结果先提交，再播放展示动画",
+      "未完成会话恢复，避免重复抽奖与库存扣减",
+      "SHA-256 抽奖审计链与 JSON 校验报告导出",
+      "本地备份、恢复和数据诊断",
+      "Windows 安装包与免安装压缩包构建",
+    ],
+    architecture: [
+      "Electron 主进程管理窗口与应用生命周期",
+      "React 与 TypeScript 实现展示屏、管理端和诊断页面",
+      "领域层集中处理抽奖、库存校验和会话恢复规则",
+      "Dexie 与 IndexedDB 保存活动、奖品、会话和抽奖记录，并管理数据迁移",
+    ],
+    responsibilities: [
+      "多端信息架构与交互设计",
+      "Electron 多窗口应用实现",
+      "状态恢复与异常流程设计",
+      "大屏动效和无障碍适配",
+    ],
+    highlights: [
+      "结果持久化与展示动画解耦，异常重启后恢复同一抽奖结果",
+      "候选池同时校验奖品启用状态、剩余库存和有效权重",
+      "抽奖记录通过哈希链关联，支持导出逐条校验结论",
+    ],
+    challenges: [
+      {
+        problem: "应用可能在抽奖动画期间关闭，重新抽取会导致结果和库存不一致。",
+        solution:
+          "先提交结果与抽奖会话，再启动动画；重新打开时恢复已提交的会话，避免第二次抽奖。",
+      },
+    ],
+    nextSteps: ["补充真实界面截图", "补充项目时间与个人工作边界"],
+    limitations: [
+      "在线体验版：抽奖数据保存在访问者浏览器本地，不同设备数据不互通",
+      "跨设备同步与云端活动管理需要后续服务端支持",
+    ],
+  },
+  {
+    slug: "okx",
+    title: "OKX 量化研究与回测系统",
+    subtitle: "围绕可复现回测、安全边界与故障恢复构建 Python 工程基线",
+    description:
+      "以 Python 构建回测、只读行情观察和受控模拟盘流程，覆盖手续费与滑点、策略契约、风控、SQLite 状态恢复及研究快照。",
+    category: "量化与系统工程",
+    tags: ["量化研究", "回测引擎", "故障恢复"],
+    technologies: [
+      "Python",
+      "SQLite",
+      "Pydantic",
+      "WebSocket",
+      "Pytest",
+      "Mypy",
+    ],
+    status: "mvp",
+    featured: true,
+    evidenceReady: false,
+    year: "时间待补充",
+    github: "https://github.com/PtPPPPP/OKX",
+    demo: null,
+    background:
+      "量化研究需要可追溯的数据、明确的成交模型和可恢复的运行状态。项目以离线回测和模拟环境为边界，建立从策略研究到受控验证的工程流程。",
+    problem:
+      "如何让回测考虑真实执行约束、让实验可复现，并在请求超时或进程中断后避免盲目重试与重复提交。",
+    features: [
+      "CSV 与公共历史 K 线驱动的回测与报告输出",
+      "手续费、滑点、成交量约束和部分成交建模",
+      "配置驱动的策略注册、参数校验与版本化策略契约",
+      "确定性 Shadow Replay 与只读连续行情观察",
+      "受控 Demo SPOT/cash 限价单验证流程",
+      "SQLite 迁移、备份校验、运行状态查询与故障恢复",
+      "源码、参数、依赖与数据冻结的独立研究快照",
+    ],
+    architecture: [
+      "TradingEngine 依赖领域接口，由 bootstrap 组装行情、数据库和 Broker",
+      "行情经策略、仓位计算与风险检查形成订单提案，再进入 Broker 边界",
+      "订单事件更新组合与 SQLite 状态，持久化信息用于对账和恢复",
+      "研究、回测与只读运行共享版本化策略契约和状态恢复规则",
+      "Ruff、Mypy strict、Pytest 与安全 smoke 配合 Windows / Ubuntu CI 配置",
+    ],
+    responsibilities: ["各模块个人工作边界待补充"],
+    highlights: [
+      "收盘生成限价，下一根 K 线起撮合，显式建模未成交与部分成交",
+      "订单未知状态保持冻结，通过订单标识只读查询恢复，避免盲目重发",
+      "冻结研究输入与实现版本，区分历史样本外验证与冻结后的前向观察",
+    ],
+    challenges: [
+      {
+        problem:
+          "请求超时后无法直接判断订单是否已被接受，重发可能造成重复提交。",
+        solution:
+          "在受控模拟盘流程中使用一次性授权与提交围栏；出现未知结果后按 ordId / clOrdId 只读查询，确认前保持冻结。",
+      },
+      {
+        problem: "策略、数据和参数持续变化会使历史实验难以复现。",
+        solution:
+          "使用研究快照冻结源码、参数、锁定依赖与数据，并记录样本外验证的时间边界。",
+      },
+    ],
+    nextSteps: ["补充离线回测报告与故障恢复演示", "补充项目时间与个人工作边界"],
+    limitations: [
+      "仅用于工程研究、离线回测与受控 OKX 模拟盘验证，不支持实盘交易",
+      "历史回测、只读观察与模拟盘验证分别记录，不构成收益或实盘可用性证明",
+      "当前没有公开在线演示，运行与复现说明见源码仓库",
+    ],
+  },
   {
     slug: "yunxun",
     title: "云寻智慧农业 AI 工作台",
@@ -27,9 +227,16 @@ export const projects: Project[] = [
       "面向农业场景的前后端分离工作台，提供农业问答、田间图片初步诊断、每日农活计划和本地会话管理。",
     category: "AI 与计算机视觉",
     tags: ["智慧农业", "AI 应用", "计算机视觉"],
-    technologies: ["React", "TypeScript", "Vite", "FastAPI", "Python", "SQLite"],
+    technologies: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "FastAPI",
+      "Python",
+      "SQLite",
+    ],
     status: "mvp",
-    featured: true,
+    featured: false,
     evidenceReady: false,
     year: "时间待补充",
     github: "https://github.com/PtPPPPP/yunxun",
@@ -96,7 +303,7 @@ export const projects: Project[] = [
       "Canvas",
     ],
     status: "mvp",
-    featured: true,
+    featured: false,
     evidenceReady: false,
     year: "时间待补充",
     github: "https://github.com/PtPPPPP/AIoT-",
@@ -132,12 +339,17 @@ export const projects: Project[] = [
     ],
     challenges: [
       {
-        problem: "演示数据与未来真实数据的来源不同，容易让业务组件出现大量条件判断。",
+        problem:
+          "演示数据与未来真实数据的来源不同，容易让业务组件出现大量条件判断。",
         solution:
           "通过统一运行类型和数据接口隔离数据来源，让界面只消费标准化状态。",
       },
     ],
-    nextSteps: ["补充真实项目截图", "验证工业网关适配层", "补充现场设备接入测试"],
+    nextSteps: [
+      "补充真实项目截图",
+      "验证工业网关适配层",
+      "补充现场设备接入测试",
+    ],
     limitations: [
       "当前以模拟数据和接口预留为主",
       "尚未声明完成真实工业现场部署",
@@ -153,7 +365,7 @@ export const projects: Project[] = [
     tags: ["具身智能", "机器人教学", "全栈开发"],
     technologies: ["React", "TypeScript", "FastAPI", "Python"],
     status: "pending-details",
-    featured: true,
+    featured: false,
     evidenceReady: false,
     year: "时间待补充",
     github: "https://github.com/PtPPPPP/embodied-training-platform",
@@ -190,71 +402,15 @@ export const projects: Project[] = [
     challenges: [
       {
         problem: "路径规划结果、动画进度和后端任务状态需要保持一致。",
-        solution:
-          "用任务状态机定义合法转换，并让动画只呈现已经确认的状态。",
+        solution: "用任务状态机定义合法转换，并让动画只呈现已经确认的状态。",
       },
     ],
-    nextSteps: ["补充项目截图", "扩展地图与任务类型", "评估更开放的指令解析方式"],
+    nextSteps: [
+      "补充项目截图",
+      "扩展地图与任务类型",
+      "评估更开放的指令解析方式",
+    ],
     limitations: ["这是二维教学仿真项目，不是真实机器人控制平台"],
-  },
-  {
-    slug: "signal-hunt",
-    title: "SIGNAL-HUNT",
-    subtitle: "面向现场活动的多窗口桌面控制系统",
-    description:
-      "由 Staff 控制端、Admin 管理端和 Display 展示端组成的 Electron 应用，关注现场可控性、状态恢复和大屏体验。",
-    category: "交互与视觉设计",
-    tags: ["活动系统", "桌面应用", "交互设计"],
-    technologies: ["Electron", "React", "TypeScript"],
-    status: "pending-details",
-    featured: true,
-    evidenceReady: false,
-    year: "时间待补充",
-    github: "https://github.com/PtPPPPP/SIGNAL-HUNT",
-    demo: getSignalHuntUrl(),
-    admin: getSignalHuntAdminUrl(),
-    background:
-      "线下活动系统需要同时服务现场操作、后台管理和公众观看，不同窗口共享同一活动状态，但信息密度和交互重点完全不同。",
-    problem:
-      "如何让多个桌面窗口在现场流程中保持一致，并在异常或重启后快速恢复到可继续操作的状态。",
-    features: [
-      "Staff 现场控制端",
-      "Admin 运营管理端",
-      "Display 大屏展示端",
-      "抽奖过程视觉动画",
-      "多窗口状态恢复",
-      "异常处理",
-      "响应式设计",
-      "无障碍与 reduced-motion 支持",
-    ],
-    architecture: [
-      "Electron 主进程管理窗口与应用生命周期",
-      "React 渲染三个职责不同的界面",
-      "统一活动状态在窗口之间同步",
-      "持久化状态用于异常后的流程恢复",
-    ],
-    responsibilities: [
-      "多端信息架构与交互设计",
-      "Electron 多窗口应用实现",
-      "状态恢复与异常流程设计",
-      "大屏动效和无障碍适配",
-    ],
-    highlights: [
-      "按角色拆分信息密度与操作权限",
-      "为现场不确定性设计可恢复流程",
-    ],
-    challenges: [
-      {
-        problem: "多个窗口同时展示同一活动进度，重启后还要保持一致。",
-        solution:
-          "将活动状态集中管理并持久化，通过明确事件同步各窗口视图。",
-      },
-    ],
-    nextSteps: ["补充真实界面截图", "补充项目时间与个人工作边界"],
-    limitations: [
-      "在线体验版：抽奖数据保存在访问者浏览器本地，不同设备数据不互通",
-      "跨设备同步与云端活动管理需要后续服务端支持",
-    ],
   },
   {
     slug: "stdm",
@@ -340,7 +496,10 @@ export const projects: Project[] = [
       "分享链接",
       "数据完整性检查",
     ],
-    architecture: ["静态数据层与页面结构分离", "筛选条件映射到可分享的页面状态"],
+    architecture: [
+      "静态数据层与页面结构分离",
+      "筛选条件映射到可分享的页面状态",
+    ],
     responsibilities: ["信息架构", "前端产品实现", "数据字段与完整性规则"],
     highlights: ["用字段完整性检查减少信息缺漏"],
     challenges: [
@@ -354,44 +513,6 @@ export const projects: Project[] = [
       "当前主要用于信息整理和产品验证",
       "在线体验版部署在本站 /finding-jobs/ 子路径，开发环境需先运行 npm run build 生成",
     ],
-  },
-  {
-    slug: "snn-community-website",
-    title: "SNN 社团官网",
-    subtitle: "以科技感但克制的视觉讲清社团与项目",
-    description:
-      "包含社团介绍、项目展示和公众号入口的响应式官网，同时承担社团品牌视觉的线上表达。",
-    category: "Web 与产品开发",
-    tags: ["社团官网", "品牌设计", "前端开发"],
-    technologies: ["技术栈待补充"],
-    status: "pending-details",
-    featured: false,
-    evidenceReady: false,
-    year: "时间待补充",
-    github: "https://github.com/PtPPPPP/snn",
-    demo: "https://snnai.cn",
-    background:
-      "社团需要一个集中说明自身方向、展示项目并连接公众号内容的公开入口。",
-    problem:
-      "如何在有限内容下建立清晰的信息层级，同时保持与科技主题相符的品牌识别。",
-    features: [
-      "社团介绍",
-      "项目展示",
-      "公众号入口",
-      "科技风品牌视觉",
-      "响应式网页设计",
-    ],
-    architecture: ["具体技术架构待补充"],
-    responsibilities: ["品牌视觉设计", "响应式前端开发"],
-    highlights: ["统一社团介绍、项目与内容入口"],
-    challenges: [
-      {
-        problem: "详细问题与解决过程尚未提供。",
-        solution: "待补充。",
-      },
-    ],
-    nextSteps: ["补充技术栈", "补充官网链接与截图", "补充项目时间"],
-    limitations: ["公开链接与技术细节待补充"],
   },
 ];
 

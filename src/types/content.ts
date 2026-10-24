@@ -12,6 +12,7 @@ export type ProjectCategory =
   | "具身智能与机器人"
   | "AIoT 与自动化"
   | "Web 与产品开发"
+  | "量化与系统工程"
   | "交互与视觉设计";
 
 export interface Project {

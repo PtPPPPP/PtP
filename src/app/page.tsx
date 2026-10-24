@@ -11,7 +11,6 @@ import {
   projects,
   toProjectListItem,
 } from "@/data/projects";
-import { getAllBlogPosts } from "@/lib/content";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createPageMetadata({
@@ -21,7 +20,6 @@ export const metadata: Metadata = createPageMetadata({
 
 export default function HomePage() {
   const featuredProjects = getFeaturedProjects().map(toProjectListItem);
-  const latestPosts = getAllBlogPosts().slice(0, 2);
 
   return (
     <Container className="page-shell home-page">
@@ -55,33 +53,6 @@ export default function HomePage() {
               </Link>
               <Link className="text-link" href="/experience">
                 学习与经历 <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-          </div>
-        </section>
-        <section className="home-writing" aria-labelledby="notes-heading">
-          <h2 id="notes-heading">最近记录</h2>
-          <div className="home-section__content">
-            {latestPosts.length ? (
-              <ul className="home-notes">
-                {latestPosts.map((post) => (
-                  <li key={post.slug}>
-                    <div className="home-notes__meta">
-                      <time dateTime={post.date}>{post.date}</time>
-                      {post.sample ? <span>示例文章</span> : null}
-                    </div>
-                    <h3>
-                      <Link href={`/blog/${post.slug}`}>{post.title}</Link>
-                    </h3>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="empty-note">暂无公开文章。</p>
-            )}
-            <div className="section-action">
-              <Link className="text-link" href="/blog">
-                全部记录 <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>

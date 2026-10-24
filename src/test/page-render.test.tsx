@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import HomePage from "@/app/page";
 import ProjectsPage from "@/app/projects/page";
@@ -28,11 +28,35 @@ describe("关键页面渲染", () => {
       screen.getByText("北京信息科技大学自动化专业学生"),
     ).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "联系我" })).toBeInTheDocument();
+    const featured = within(screen.getByRole("region", { name: "精选项目" }));
     expect(
-      screen.getByRole("link", {
-        name: "AIoT 智慧温室种植系统原型",
-      }),
-    ).toBeInTheDocument();
+      featured
+        .getAllByRole("heading", { level: 3 })
+        .map((heading) => heading.textContent),
+    ).toEqual([
+      "SNN AI 工作台与交互实验室→",
+      "SIGNAL-HUNT→",
+      "OKX 量化研究与回测系统→",
+      "Diamond Track Atlas→",
+    ]);
+    expect(
+      screen.queryByRole("region", { name: "最近记录" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: /全部记录/ }),
+    ).not.toBeInTheDocument();
+    for (const slug of [
+      "snn-community-website",
+      "signal-hunt",
+      "okx",
+      "stdm",
+    ]) {
+      expect(
+        featured
+          .getAllByRole("link")
+          .some((link) => link.getAttribute("href") === `/projects/${slug}`),
+      ).toBe(true);
+    }
   });
 
   it("共享导航渲染 Logo、链接与移动端开关", () => {
