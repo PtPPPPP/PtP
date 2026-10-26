@@ -38,10 +38,22 @@ export const projects: Project[] = [
     ],
     status: "mvp",
     featured: true,
-    evidenceReady: false,
+    evidenceReady: true,
+    gallery: ["/images/projects/snn-ai.jpg"],
+    galleryCaptions: [
+      "2026-10-26 公开页面截图：AI 工作台在模型服务未连接时显示 Offline 状态。",
+    ],
+    evidenceLinks: [
+      {
+        title: "网页实现与运行说明",
+        description:
+          "查看对话界面、文件工作区和响应式页面的源码与启动说明。模型与 Agent 服务需独立配置。",
+        href: "https://github.com/PtPPPPP/snn",
+      },
+    ],
     year: "时间待补充",
     github: "https://github.com/PtPPPPP/snn",
-    demo: "https://snnai.cn",
+    demo: "https://snnai.cn/ai",
     background:
       "SNN 从学生科技社团的公开入口扩展为 AI 工作台与交互实验室，将社团项目、AI 对话、文件处理和强化学习教学集中呈现。",
     problem:
@@ -61,7 +73,11 @@ export const projects: Project[] = [
       "文件工具按文档类型与权限限制操作，前端不直接连接内部运行时",
       "火箭实验在浏览器中运行公开 PPO 权重与物理计算，训练页读取真实训练记录",
     ],
-    responsibilities: ["品牌视觉设计", "响应式前端开发"],
+    responsibilities: [
+      "负责 SNN 网页搭建，将社团介绍、AI 工作台与交互实验组织为可访问的页面",
+      "完成页面布局、导航与响应式前端呈现",
+      "个人贡献范围为网页搭建；下述模型、Agent 和 PPO 能力属于项目整体架构",
+    ],
     highlights: [
       "界面依据后端能力状态启用功能，避免把静态示例当作实时服务结果",
       "Agent 文件工作区串联预览、检查与修改，公开接口不开放任意 Shell 执行",
@@ -76,8 +92,8 @@ export const projects: Project[] = [
       },
     ],
     nextSteps: [
-      "补充 AI 工作台与文件编辑的实际演示",
-      "补充项目时间与各模块个人工作边界",
+      "补充模型服务连接后的完整交互演示",
+      "持续检查桌面与移动端核心操作路径",
     ],
     limitations: [
       "AI 与 Agent 能力依赖独立服务配置，网站可访问不代表模型服务已就绪",
@@ -103,7 +119,19 @@ export const projects: Project[] = [
     ],
     status: "mvp",
     featured: true,
-    evidenceReady: false,
+    evidenceReady: true,
+    gallery: ["/images/projects/signal-hunt.jpg"],
+    galleryCaptions: [
+      "2026-10-26 公开管理端截图：无活动时的概览、库存与配置告警，不包含真实参与者记录。",
+    ],
+    evidenceLinks: [
+      {
+        title: "抽奖规则与验证入口",
+        description:
+          "仓库说明结果先落库、会话恢复和库存规则，并提供单元、端到端及压力测试命令。",
+        href: "https://github.com/PtPPPPP/SIGNAL-HUNT#数据与抽奖规则",
+      },
+    ],
     year: "时间待补充",
     github: "https://github.com/PtPPPPP/SIGNAL-HUNT",
     demo: getSignalHuntUrl(),
@@ -145,7 +173,10 @@ export const projects: Project[] = [
           "先提交结果与抽奖会话，再启动动画；重新打开时恢复已提交的会话，避免第二次抽奖。",
       },
     ],
-    nextSteps: ["补充真实界面截图", "补充项目时间与个人工作边界"],
+    nextSteps: [
+      "补充中断与恢复的连续操作录屏",
+      "整理库存边界与重复操作测试案例",
+    ],
     limitations: [
       "在线体验版：抽奖数据保存在访问者浏览器本地，不同设备数据不互通",
       "跨设备同步与云端活动管理需要后续服务端支持",
@@ -193,7 +224,25 @@ export const projects: Project[] = [
       "研究、回测与只读运行共享版本化策略契约和状态恢复规则",
       "Ruff、Mypy strict、Pytest 与安全 smoke 配合 Windows / Ubuntu CI 配置",
     ],
-    responsibilities: ["各模块个人工作边界待补充"],
+    responsibilities: [
+      "独立负责项目整体设计与实现，包括研究流程、回测引擎和受控模拟盘边界",
+      "负责策略、风控、SQLite 状态持久化与故障恢复模块",
+      "负责自动化测试、类型与静态检查，以及复现和验收文档整理",
+    ],
+    evidenceLinks: [
+      {
+        title: "离线组合回测与验收记录",
+        description:
+          "仓库记录了 2026-10-20 Windows / Python 3.12.14 的 1,069 项回归测试，以及检查点恢复前后报告一致性；属于历史验收记录。",
+        href: "https://github.com/PtPPPPP/OKX/blob/main/docs/portfolio-backtest.md",
+      },
+      {
+        title: "故障注入与恢复演示",
+        description:
+          "提供确定性合成行情的本地演示：注入存储错误、检查回滚、恢复同一运行并比较业务状态，不访问真实账户。",
+        href: "https://github.com/PtPPPPP/OKX/blob/main/docs/runtime-recovery.md",
+      },
+    ],
     highlights: [
       "收盘生成限价，下一根 K 线起撮合，显式建模未成交与部分成交",
       "订单未知状态保持冻结，通过订单标识只读查询恢复，避免盲目重发",
@@ -212,7 +261,10 @@ export const projects: Project[] = [
           "使用研究快照冻结源码、参数、锁定依赖与数据，并记录样本外验证的时间边界。",
       },
     ],
-    nextSteps: ["补充离线回测报告与故障恢复演示", "补充项目时间与个人工作边界"],
+    nextSteps: [
+      "将离线故障恢复流程整理为短演示",
+      "补充不同运行环境下的恢复验证",
+    ],
     limitations: [
       "仅用于工程研究、离线回测与受控 OKX 模拟盘验证，不支持实盘交易",
       "历史回测、只读观察与模拟盘验证分别记录，不构成收益或实盘可用性证明",
@@ -423,7 +475,19 @@ export const projects: Project[] = [
     technologies: ["React", "TypeScript", "Vite", "Tailwind CSS"],
     status: "mvp",
     featured: true,
-    evidenceReady: false,
+    evidenceReady: true,
+    gallery: ["/images/projects/stdm.jpg"],
+    galleryCaptions: [
+      "2026-10-26 公开页面截图：田径图鉴入口。页面展示的数据新鲜度与核验标记以原站为准。",
+    ],
+    evidenceLinks: [
+      {
+        title: "数据流与人工核验规则",
+        description:
+          "查看记录来源、核验状态、自动同步失败保留旧数据的处理方式，以及手动导入流程。",
+        href: "https://github.com/PtPPPPP/stdm#数据流说明",
+      },
+    ],
     year: "时间待补充",
     github: "https://github.com/PtPPPPP/stdm",
     demo: getStdmUrl(),
@@ -464,7 +528,7 @@ export const projects: Project[] = [
           "同步失败时保留旧数据并输出审计报告，另提供手动导入流程作为兜底。",
       },
     ],
-    nextSteps: ["补充项目截图", "完善数据核验覆盖", "评估部署可选 REST 后端"],
+    nextSteps: ["完善数据核验覆盖", "评估部署可选 REST 后端"],
     limitations: [
       "非官方数据源，成绩仅用于科普与学习参考",
       "当前静态部署不包含可选的 Express 后端 API",
@@ -483,7 +547,7 @@ export const projects: Project[] = [
     featured: false,
     evidenceReady: false,
     year: "时间待补充",
-    github: "https://github.com/PtPPPPP/f1ti",
+    github: "https://github.com/PtPPPPP/finding_jobs",
     demo: "/finding-jobs/",
     background:
       "求职信息往往散落在不同来源，缺少统一字段会增加查找、比较和回顾成本。项目先用静态产品验证信息结构是否有效。",
@@ -535,5 +599,6 @@ export function toProjectListItem(project: Project): ProjectListItem {
     status: project.status,
     year: project.year,
     demo: project.demo,
+    github: project.github,
   };
 }

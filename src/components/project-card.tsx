@@ -52,22 +52,34 @@ export function ProjectCard({
             ))}
           </div>
         ) : null}
-        {project.demo ? (
+        {project.demo || project.github ? (
           <div className="project-card__actions">
-            {isInternalHref(project.demo) ? (
-              <Link className="text-link" href={project.demo}>
-                在线体验 <span aria-hidden="true">→</span>
-              </Link>
-            ) : (
+            {project.demo ? (
+              isInternalHref(project.demo) ? (
+                <Link className="text-link" href={project.demo}>
+                  在线体验 <span aria-hidden="true">→</span>
+                </Link>
+              ) : (
+                <a
+                  className="text-link"
+                  href={project.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  在线体验 <span aria-hidden="true">↗</span>
+                </a>
+              )
+            ) : null}
+            {project.github ? (
               <a
                 className="text-link"
-                href={project.demo}
+                href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                在线体验 <span aria-hidden="true">↗</span>
+                查看源码 <span aria-hidden="true">↗</span>
               </a>
-            )}
+            ) : null}
           </div>
         ) : null}
       </div>

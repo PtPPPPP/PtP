@@ -32,6 +32,8 @@ export interface Project {
   admin?: string | null;
   cover?: string;
   gallery?: string[];
+  galleryCaptions?: string[];
+  evidenceLinks?: Array<{ title: string; description: string; href: string }>;
   background: string;
   problem: string;
   features: string[];
@@ -54,6 +56,7 @@ export type ProjectListItem = Pick<
   | "status"
   | "year"
   | "demo"
+  | "github"
 >;
 
 export interface BlogFrontmatter {
@@ -97,4 +100,5 @@ export interface ExperienceItem {
   organization: string;
   description: string;
   pending?: boolean;
+  href?: string;
 }

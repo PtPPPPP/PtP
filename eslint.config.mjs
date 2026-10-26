@@ -13,6 +13,7 @@ const eslintConfig = [
       "graphify-out/**",
       "coverage/**",
       "node_modules/**",
+      ".external/**",
     ],
   },
 ];

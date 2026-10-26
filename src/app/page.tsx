@@ -44,7 +44,7 @@ export default function HomePage() {
       </section>
       <div className="home-support">
         <section className="home-direction" aria-labelledby="direction-heading">
-          <h2 id="direction-heading">学习与方向</h2>
+          <h2 id="direction-heading">求职方向</h2>
           <div className="home-section__content">
             <p>{profile.goal}</p>
             <div className="section-action">

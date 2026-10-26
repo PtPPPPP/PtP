@@ -1,17 +1,17 @@
 export const skillGroups = [
   {
-    category: "智能系统",
+    category: "测试与质量",
     index: "01",
-    skills: ["人工智能", "计算机视觉", "具身智能", "机器人控制"],
+    skills: ["Python", "Pytest", "Vitest", "状态恢复", "边界条件验证"],
   },
   {
-    category: "产品工程",
+    category: "产品与交互",
     index: "02",
-    skills: ["React", "TypeScript", "Electron", "产品设计"],
+    skills: ["需求拆解", "流程设计", "信息架构", "原型实现", "数据溯源"],
   },
   {
     category: "系统与服务",
     index: "03",
-    skills: ["Python", "FastAPI", "AIoT", "工业自动化", "系统集成"],
+    skills: ["React", "TypeScript", "Electron", "SQLite", "API 集成"],
   },
 ] as const;

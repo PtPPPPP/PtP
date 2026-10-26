@@ -25,4 +25,19 @@ describe("项目体验链接", () => {
     expect(demoLink).toHaveAttribute("target", "_blank");
     expect(demoLink).toHaveAttribute("rel", "noopener noreferrer");
   });
+
+  it("没有在线 Demo 的 OKX 仍提供直接源码入口", () => {
+    render(<ProjectCard project={projectBySlug("okx")} />);
+    expect(
+      screen.queryByRole("link", { name: /在线体验/ }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /查看源码/ })).toHaveAttribute(
+      "href",
+      "https://github.com/PtPPPPP/OKX",
+    );
+    expect(screen.getByRole("link", { name: /查看源码/ })).toHaveAttribute(
+      "rel",
+      "noopener noreferrer",
+    );
+  });
 });

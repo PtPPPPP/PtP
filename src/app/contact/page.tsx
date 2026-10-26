@@ -6,7 +6,7 @@ import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createPageMetadata({
   title: "联系",
-  description: "联系黄柏霖，交流人工智能、机器人、AIoT 与产品工程。",
+  description: "联系黄柏霖，交流测试开发与产品经理全职机会，预计 2027 年毕业。",
   pathname: "/contact",
 });
 
@@ -16,7 +16,7 @@ export default function ContactPage() {
       <PageIntro
         title="联系我"
         englishTitle="Contact"
-        description="欢迎交流人工智能、机器人、自动化相关项目与实习机会。"
+        description="预计 2027 年毕业，正在寻找测试开发与产品经理全职机会。欢迎通过邮件联系，交流岗位要求与项目细节。"
       />
       <ContactLinks />
     </Container>

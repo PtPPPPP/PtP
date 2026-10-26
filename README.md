@@ -6,20 +6,20 @@
 
 紧凑的技术个人介绍与编辑式作品目录。参考 [Paco Coursey](https://paco.me/) 的内容层级、[Emil Kowalski](https://emilkowal.ski/) 的文字密度和 [Olivier Larose](https://www.olivierlarose.com/) 的项目索引方法，不复刻它们的页面。
 
-首页按身份、精选项目、学习方向、联系方式顺序阅读，文章通过导航中的“文章”入口访问。中文姓名 30–32px，英文姓名为辅助信息；取消巨大英文页名、黑底主项目横幅与大字号页脚。没有确认的真实项目图片时只使用排版。
+首页按身份与求职目标、精选项目、求职方向、联系方式顺序阅读，文章通过导航中的“文章”入口访问。当前求职目标为测试开发 / 产品经理全职岗位，预计 2027 年毕业。中文姓名 30–32px，英文姓名为辅助信息；没有确认的真实项目图片时只使用排版。
 
 规则集中在 `src/app/globals.css`：主内容 960px、阅读栏 680px、媒体上限 1120px；全站共用标签列、边距与正文尺度。作品目录的标题、说明与技术栈集中在主列，分类、状态和已知年份进入辅助列。中文页名 28px，项目标题 21–26px，正文 15px；蓝色用于链接、选中态与焦点，反馈时长 150ms。
 
-768px 及以下合并项目元信息列，520px 及以下重排个人介绍、页名、经历与案例章节。项目详情采用连续编号章节，没有真实图片时省略证据区并自动调整后续编号。博客保留日期、分类、阅读时长与摘要，文章正文不再每个小节都加分隔线。
+768px 及以下合并项目元信息列，520px 及以下重排个人介绍、页名、经历与案例章节。项目详情优先展示个人贡献和演示 / 验证材料，无证据链接及真实图片时省略该区并调整编号。博客保留日期、分类、阅读时长与摘要。
 
 搜索、URL 筛选状态、移动菜单焦点管理、减少动态效果设置、内容发布边界和 SEO 数据继续保留。
 
 ## 本地运行
 
-环境要求：Node.js 20.9 或更高版本，npm 10 或更高版本。
+完整构建建议使用 Node.js 24、npm 10 或更高版本及 Git（子站 Vite 7 至少需要 Node.js 20.19 或 22.12）。首次构建需访问 GitHub 和 npm registry。
 
 ```bash
-npm install
+npm ci
 copy .env.example .env.local
 npm run dev
 ```
@@ -32,6 +32,7 @@ npm run dev
 npm run typecheck
 npm run lint
 npm run test
+npm run test:build
 npm run build
 ```
 
@@ -43,6 +44,8 @@ npm run audit:responsive   # scripts/responsive-audit.mjs，320–1920 十档宽
 ```
 
 项目使用静态导出（`output: "export"`），`npm run build` 生成 `out/` 目录，直接部署静态资源即可，不需要启动 Node 服务。
+
+完整构建会根据 `scripts/external-projects.json` 自动获取 Finding Jobs 的固定提交，安装其锁文件依赖、构建并同步到 `out/finding-jobs/`，同时生成 `/privacy`、`/terms` 的静态入口。源码缓存于 `.external/`，不再依赖相邻的 `../finding_job` 目录。缓存版本不符或有修改时直接失败，不覆盖修改；更新依赖版本需显式修改锁定 SHA 并重新验证。可单独运行 `npm run sync:finding-jobs`。`.external/` 不属于博客的 TypeScript、Lint 或单元测试扫描范围。
 
 ## 内容结构
 
@@ -61,11 +64,14 @@ src/test/                  单元测试与关键页面渲染测试
 
 首页精选按 SNN、SIGNAL-HUNT、OKX、Diamond Track Atlas（stdm）的顺序展示，分别突出 AI 应用、桌面应用可靠性、量化研究工程和可溯源数据可视化。其他项目继续保留在作品索引中；精选由 `src/data/projects.ts` 的 `featured` 字段控制，顺序沿用数组顺序。
 
-这四项的介绍依据各自 GitHub README 整理与核对（2026-10-24）。SNN 保留原详情路径 `/projects/snn-community-website`，OKX 新增 `/projects/okx`，仅介绍研究、回测与受控模拟盘能力。项目时间、截图和未确认的个人分工仍待补充。
+这四项的介绍依据各自 GitHub README 整理与核对。2026-10-26 本人确认：OKX 全部由本人负责，SNN 个人贡献为网页搭建。SNN 保留原详情路径 `/projects/snn-community-website`；OKX 仅介绍研究、回测与受控模拟盘能力。未确认的项目日期不在页面中显示，经历页复用精选项目的已确认内容。
+
+SNN、SIGNAL-HUNT、stdm 的截图来自 2026-10-26 实际公开页面：分别展示未连接模型服务的 AI 工作台、未配置活动的管理端、田径图鉴。截图不能证明后端能力、抽奖恢复或当前数据准确性。OKX 的验证入口链接仓库历史验收与离线复现文档，未将历史测试记录作为本网站本轮重新执行的结果。
 
 1. 在 `src/data/projects.ts` 的 `projects` 数组中新增一个完整对象。
 2. `slug` 使用唯一的小写英文和连字符，例如 `robot-vision-demo`。
 3. `cover` 与 `gallery` 是可选字段：有真实封面或截图时放入 `public/images/projects/` 并填写路径；没有时留空，页面会自动切换为无图片的档案式布局，不要使用占位图。
+   `galleryCaptions` 为每张截图提供日期与状态说明，`evidenceLinks` 指向可核查的报告或复现说明；文档声称的结果与本次实际验证需明确区分。
 4. 没有 GitHub 或在线演示时，把字段保持为 `null`，页面不会生成假链接。
 5. 运行 `npm run test`，数据完整性测试会检查 slug 和必填字段。
 
@@ -102,7 +108,7 @@ published: true
 - `src/data/contact.ts`：邮箱、GitHub 与社交平台
 - `src/data/navigation.ts`：导航
 
-当前社交平台、部分项目时间、技术栈、链接与真实截图仍标记为待补充。填写真实信息后再公开部署。
+`/resume` 为基于相同数据生成的简历概览，提供浏览器打印 / 保存 PDF，不依赖另行维护的附件。仍需补充准确项目日期、更多连续操作演示，或本人最终定稿的简历文件。待补充项目和实习信息不会作为已确认经历展示。
 
 ## 环境变量与部署
 

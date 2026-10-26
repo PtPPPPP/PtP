@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/blog",
     "/about",
     "/contact",
+    "/resume",
   ];
   const staticEntries = routes.map((route) => ({
     url: absoluteUrl(route || "/"),

@@ -1,9 +1,10 @@
 import type { ExperienceItem } from "@/types/content";
+import { getFeaturedProjects } from "@/data/projects";
 
 export const experiences: ExperienceItem[] = [
   {
     id: "education-bistu",
-    period: "在读",
+    period: "预计 2027 年毕业",
     type: "教育",
     title: "自动化专业",
     organization: "北京信息科技大学",
@@ -26,8 +27,7 @@ export const experiences: ExperienceItem[] = [
     type: "项目",
     title: "Embodied Training Platform",
     organization: "个人项目",
-    description:
-      "以二维机器人仿真、路径规划和任务状态机为核心的全栈教学项目。",
+    description: "以二维机器人仿真、路径规划和任务状态机为核心的全栈教学项目。",
     pending: true,
   },
   {
@@ -36,8 +36,7 @@ export const experiences: ExperienceItem[] = [
     type: "项目",
     title: "SIGNAL-HUNT",
     organization: "项目经历",
-    description:
-      "包含现场控制、运营管理和大屏展示的 Electron 多端活动系统。",
+    description: "包含现场控制、运营管理和大屏展示的 Electron 多端活动系统。",
     pending: true,
   },
   {
@@ -61,5 +60,19 @@ export const experiences: ExperienceItem[] = [
 ];
 
 export function getPublicExperiences(): ExperienceItem[] {
-  return experiences.filter((item) => !item.pending);
+  const projectExperiences: ExperienceItem[] = getFeaturedProjects().map(
+    (project) => ({
+      id: `project-${project.slug}`,
+      period: project.year,
+      type: "项目",
+      title: project.title,
+      organization: project.slug === "okx" ? "独立项目" : "项目实践",
+      description: project.responsibilities[0],
+      href: `/projects/${project.slug}`,
+    }),
+  );
+  return [
+    ...experiences.filter((item) => !item.pending),
+    ...projectExperiences,
+  ];
 }

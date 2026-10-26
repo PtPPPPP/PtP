@@ -2,6 +2,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import HomePage from "@/app/page";
 import ProjectsPage from "@/app/projects/page";
+import ExperiencePage from "@/app/experience/page";
 import { SiteNav } from "@/components/site-nav";
 import { projects } from "@/data/projects";
 
@@ -28,6 +29,12 @@ describe("关键页面渲染", () => {
       screen.getByText("北京信息科技大学自动化专业学生"),
     ).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "联系我" })).toBeInTheDocument();
+    expect(screen.getByText("测试开发 / 产品经理")).toBeInTheDocument();
+    expect(screen.getByText("2027 届 · 全职求职")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "简历概览" })).toHaveAttribute(
+      "href",
+      "/resume",
+    );
     const featured = within(screen.getByRole("region", { name: "精选项目" }));
     expect(
       featured
@@ -92,5 +99,18 @@ describe("关键页面渲染", () => {
         screen.getByRole("heading", { name: project.title }),
       ).toBeInTheDocument();
     }
+  });
+
+  it("经历页展示已确认教育信息与四个精选项目，不公开未知项目日期", () => {
+    render(<ExperiencePage />);
+    expect(screen.getByText("预计 2027 年毕业")).toBeInTheDocument();
+    expect(
+      screen.getAllByRole("link", { name: /查看项目与验证材料/ }),
+    ).toHaveLength(4);
+    expect(
+      screen.getByRole("link", { name: "OKX 量化研究与回测系统" }),
+    ).toHaveAttribute("href", "/projects/okx");
+    expect(screen.queryByText(/时间待补充/)).not.toBeInTheDocument();
+    expect(screen.queryByText("实习与其他实践经历")).not.toBeInTheDocument();
   });
 });

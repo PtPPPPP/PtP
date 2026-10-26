@@ -36,10 +36,10 @@ export default function AboutPage() {
       <PageIntro
         title="关于我"
         englishTitle="About"
-        description={`${profile.role}。${profile.introduction}`}
+        description={`${profile.role}，${profile.graduation}。${profile.introduction}`}
       />
       <section className="about-statement">
-        <h2>当前方向</h2>
+        <h2>求职方向</h2>
         <p>{profile.goal}</p>
       </section>
       <section className="about-section">

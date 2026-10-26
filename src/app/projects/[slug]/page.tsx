@@ -53,6 +53,8 @@ export default async function ProjectDetailPage({
 
   const evidenceImages =
     project.evidenceReady && project.gallery?.length ? project.gallery : [];
+  const evidenceLinks = project.evidenceLinks ?? [];
+  const evidenceOffset = evidenceImages.length || evidenceLinks.length ? 1 : 0;
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -127,10 +129,62 @@ export default async function ProjectDetailPage({
             <CaseSection number={1} title="项目概览">
               <p>{project.background}</p>
             </CaseSection>
-            <CaseSection number={2} title="要解决的问题">
+            <CaseSection number={2} title="我的工作">
+              <ul>
+                {project.responsibilities.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </CaseSection>
+            {evidenceOffset ? (
+              <CaseSection number={3} title="演示与验证材料">
+                {evidenceLinks.length ? (
+                  <div className="evidence-links">
+                    {evidenceLinks.map((evidence) => (
+                      <div key={evidence.href}>
+                        <h3>
+                          <a
+                            className="text-link"
+                            href={evidence.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {evidence.title} <span aria-hidden="true">↗</span>
+                          </a>
+                        </h3>
+                        <p>{evidence.description}</p>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+                {evidenceImages.length ? (
+                  <div className="case-gallery">
+                    {evidenceImages.map((image, index) => (
+                      <figure key={image}>
+                        <Image
+                          src={image}
+                          alt={
+                            project.galleryCaptions?.[index] ??
+                            `${project.title} 项目截图 ${index + 1}`
+                          }
+                          width={1440}
+                          height={900}
+                          sizes="(max-width: 768px) calc(100vw - 2rem), 680px"
+                        />
+                        <figcaption>
+                          {project.galleryCaptions?.[index] ??
+                            `项目截图 ${index + 1}`}
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                ) : null}
+              </CaseSection>
+            ) : null}
+            <CaseSection number={3 + evidenceOffset} title="要解决的问题">
               <p>{project.problem}</p>
             </CaseSection>
-            <CaseSection number={3} title="方案与实现思路">
+            <CaseSection number={4 + evidenceOffset} title="方案与实现思路">
               <div className="challenge-list">
                 {project.challenges.map((challenge) => (
                   <div key={challenge.problem}>
@@ -146,14 +200,14 @@ export default async function ProjectDetailPage({
                 ))}
               </div>
             </CaseSection>
-            <CaseSection number={4} title="核心功能">
+            <CaseSection number={5 + evidenceOffset} title="核心功能">
               <ul className="feature-list">
                 {project.features.map((feature) => (
                   <li key={feature}>{feature}</li>
                 ))}
               </ul>
             </CaseSection>
-            <CaseSection number={5} title="系统架构与流程">
+            <CaseSection number={6 + evidenceOffset} title="系统架构与流程">
               <ol className="architecture-list">
                 {project.architecture.map((step, index) => (
                   <li key={step}>
@@ -163,54 +217,21 @@ export default async function ProjectDetailPage({
                 ))}
               </ol>
             </CaseSection>
-            <CaseSection number={6} title="我的工作">
-              <ul>
-                {project.responsibilities.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </CaseSection>
-            <CaseSection number={7} title="项目亮点">
+            <CaseSection number={7 + evidenceOffset} title="项目亮点">
               <ul>
                 {project.highlights.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
             </CaseSection>
-            {evidenceImages.length ? (
-              <CaseSection number={8} title="项目证据">
-                <div className="case-gallery">
-                  {evidenceImages.map((image, index) => (
-                    <figure key={image}>
-                      <Image
-                        src={image}
-                        alt={`${project.title} 项目截图 ${index + 1}`}
-                        width={1600}
-                        height={1000}
-                        sizes="(max-width: 768px) calc(100vw - 2rem), 680px"
-                      />
-                      <figcaption>
-                        项目截图 {String(index + 1).padStart(2, "0")}
-                      </figcaption>
-                    </figure>
-                  ))}
-                </div>
-              </CaseSection>
-            ) : null}
-            <CaseSection
-              number={evidenceImages.length ? 9 : 8}
-              title="当前限制"
-            >
+            <CaseSection number={8 + evidenceOffset} title="当前限制">
               <ul>
                 {project.limitations.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
             </CaseSection>
-            <CaseSection
-              number={evidenceImages.length ? 10 : 9}
-              title="后续计划"
-            >
+            <CaseSection number={9 + evidenceOffset} title="后续计划">
               <ul>
                 {project.nextSteps.map((item) => (
                   <li key={item}>{item}</li>
