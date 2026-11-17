@@ -15,6 +15,25 @@ export function SiteNav() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
 
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 48rem)");
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        if (
+          mobileMenuRef.current?.contains(document.activeElement) ||
+          document.activeElement === menuButtonRef.current
+        ) {
+          document
+            .querySelector<HTMLAnchorElement>(".site-nav__brand")
+            ?.focus();
+        }
+        setMobileMenuOpen(false);
+      }
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, []);
+
   const isCurrentRoute = (href: string) =>
     href === "/"
       ? pathname === href

@@ -1,5 +1,5 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import HomePage from "@/app/page";
 import ProjectsPage from "@/app/projects/page";
 import ExperiencePage from "@/app/experience/page";
@@ -10,7 +10,38 @@ vi.mock("next/navigation", () => ({
   usePathname: () => "/",
 }));
 
+let desktopMedia: EventTarget;
+afterEach(() => vi.unstubAllGlobals());
+beforeEach(() => {
+  desktopMedia = new EventTarget();
+  vi.stubGlobal(
+    "matchMedia",
+    vi.fn(() => desktopMedia),
+  );
+});
+
 describe("关键页面渲染", () => {
+  it("移动菜单进入桌面断点后关闭、恢复滚动和可见焦点", () => {
+    const { unmount } = render(<SiteNav />);
+    document.body.style.overflow = "auto";
+    const toggle = screen.getByRole("button", { name: "打开导航菜单" });
+    fireEvent.click(toggle);
+    expect(document.body.style.overflow).toBe("hidden");
+    within(screen.getByTestId("mobile-menu")).getAllByRole("link")[0].focus();
+    act(() => {
+      const event = new Event("change");
+      Object.defineProperty(event, "matches", { value: true });
+      desktopMedia.dispatchEvent(event);
+    });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByTestId("mobile-menu")).toHaveAttribute("inert");
+    expect(document.body.style.overflow).toBe("auto");
+    expect(screen.getByRole("link", { name: "Huang Bolin" })).toHaveFocus();
+    fireEvent.click(toggle);
+    unmount();
+    expect(document.body.style.overflow).toBe("auto");
+    document.body.style.overflow = "";
+  });
   it("首页显示身份、精选项目和可到达的作品入口", () => {
     render(<HomePage />);
 
