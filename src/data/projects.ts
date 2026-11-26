@@ -231,16 +231,16 @@ export const projects: Project[] = [
     ],
     evidenceLinks: [
       {
-        title: "离线组合回测与验收记录",
+        title: "订单状态机与幂等",
         description:
-          "仓库记录了 2026-10-20 Windows / Python 3.12.14 的 1,069 项回归测试，以及检查点恢复前后报告一致性；属于历史验收记录。",
-        href: "https://github.com/PtPPPPP/OKX/blob/main/docs/portfolio-backtest.md",
+          "说明订单状态与终态约束、网络超时后只按 clOrdId 只读查询而不重复提交、unknown 订单冻结新增下单，以及进程重启后的订单恢复流程。",
+        href: "https://github.com/PtPPPPP/OKX/blob/main/docs/order-state-machine.md",
       },
       {
-        title: "故障注入与恢复演示",
+        title: "模拟盘对账与恢复",
         description:
-          "提供确定性合成行情的本地演示：注入存储错误、检查回滚、恢复同一运行并比较业务状态，不访问真实账户。",
-        href: "https://github.com/PtPPPPP/OKX/blob/main/docs/runtime-recovery.md",
+          "说明 healthy、degraded、blocked、unknown 四种对账状态与启动对账顺序；只有 healthy 状态允许进入模拟盘下单链，私有推送需经 REST 对账确认。",
+        href: "https://github.com/PtPPPPP/OKX/blob/main/docs/reconciliation.md",
       },
     ],
     highlights: [

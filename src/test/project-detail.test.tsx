@@ -21,10 +21,16 @@ describe("求职项目详情", () => {
     ).toEqual(["项目概览", "我的工作", "演示与验证材料"]);
     expect(screen.getByText(/独立负责项目整体设计/)).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: /故障注入与恢复演示/ }),
+      screen.getByRole("link", { name: /模拟盘对账与恢复/ }),
     ).toHaveAttribute(
       "href",
-      "https://github.com/PtPPPPP/OKX/blob/main/docs/runtime-recovery.md",
+      "https://github.com/PtPPPPP/OKX/blob/main/docs/reconciliation.md",
+    );
+    expect(
+      screen.getByRole("link", { name: /订单状态机与幂等/ }),
+    ).toHaveAttribute(
+      "href",
+      "https://github.com/PtPPPPP/OKX/blob/main/docs/order-state-machine.md",
     );
     expect(screen.getByText(/不支持实盘交易/)).toBeInTheDocument();
     expect(screen.queryByText(/个人工作边界待补充/)).not.toBeInTheDocument();
