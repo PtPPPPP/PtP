@@ -11,7 +11,7 @@ tags:
 category: "项目复盘"
 draft: false
 sample: false
-published: false
+published: true
 ---
 
 > 本文依据 [SIGNAL-HUNT 仓库](https://github.com/PtPPPPP/SIGNAL-HUNT) 的源码、README 与 `docs/reliability.md` 整理。文中的测试数字来自该文档记录的 2026-07-14 验收结果，不是本文写作时重新运行的结果。

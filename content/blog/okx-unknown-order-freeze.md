@@ -11,7 +11,7 @@ tags:
 category: "项目复盘"
 draft: false
 sample: false
-published: false
+published: true
 ---
 
 > 本文依据 [OKX 仓库](https://github.com/PtPPPPP/OKX) 中的 `docs/order-state-machine.md`、`docs/reconciliation.md`、`docs/SAFETY_CONTRACT.md` 与相关源码整理。项目只用于离线回测和受控的 OKX **模拟盘**验证，实盘始终关闭；文中不涉及任何收益结论。
