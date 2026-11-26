@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import HomePage from "@/app/page";
 import ProjectsPage from "@/app/projects/page";
 import ExperiencePage from "@/app/experience/page";
+import ResumePage from "@/app/resume/page";
 import { SiteNav } from "@/components/site-nav";
 import { projects } from "@/data/projects";
 
@@ -143,5 +144,16 @@ describe("关键页面渲染", () => {
     ).toHaveAttribute("href", "/projects/okx");
     expect(screen.queryByText(/时间待补充/)).not.toBeInTheDocument();
     expect(screen.queryByText("实习与其他实践经历")).not.toBeInTheDocument();
+  });
+
+  it("简历页展示完整个人贡献（含测试开发与工作边界）及技术栈", () => {
+    render(<ResumePage />);
+    expect(
+      screen.getByText(/负责自动化测试、类型与静态检查/),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/个人贡献范围为网页搭建/),
+    ).toBeInTheDocument();
+    expect(screen.getAllByText(/技术栈：/).length).toBeGreaterThanOrEqual(4);
   });
 });

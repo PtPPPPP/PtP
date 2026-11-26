@@ -67,7 +67,7 @@ export function getPublicExperiences(): ExperienceItem[] {
       type: "项目",
       title: project.title,
       organization: project.slug === "okx" ? "独立项目" : "项目实践",
-      description: project.responsibilities[0],
+      description: `${project.responsibilities.join("；")}。`,
       href: `/projects/${project.slug}`,
     }),
   );

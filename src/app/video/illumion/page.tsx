@@ -2,11 +2,14 @@ import type { Metadata, Viewport } from "next";
 import { createPageMetadata } from "@/lib/metadata";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = createPageMetadata({
-  title: "Illumion 视频",
-  description: "在线观看 Illumion 视频。",
-  pathname: "/video/illumion",
-});
+export const metadata: Metadata = {
+  ...createPageMetadata({
+    title: "Illumion 视频",
+    description: "在线观看 Illumion 视频。",
+    pathname: "/video/illumion",
+  }),
+  robots: { index: false, follow: false },
+};
 
 export const viewport: Viewport = {
   themeColor: "#000000",

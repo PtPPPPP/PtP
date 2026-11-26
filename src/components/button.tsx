@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { MouseEventHandler, ReactNode } from "react";
+import { isStandaloneSubsiteHref } from "@/lib/link";
 
 type ButtonProps = {
   href: string;
@@ -33,6 +34,14 @@ export function Button({
         rel="noopener noreferrer"
         onClick={onClick}
       >
+        {children}
+      </a>
+    );
+  }
+
+  if (isStandaloneSubsiteHref(href)) {
+    return (
+      <a className={classes} href={href} onClick={onClick}>
         {children}
       </a>
     );

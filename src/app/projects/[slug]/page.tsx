@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BackLink } from "@/components/back-link";
 import { Button } from "@/components/button";
@@ -44,8 +45,12 @@ export default async function ProjectDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const projectIndex = projects.findIndex((item) => item.slug === slug);
+  const project = projects[projectIndex];
   if (!project) notFound();
+
+  const previousProject = projects[projectIndex - 1];
+  const nextProject = projects[projectIndex + 1];
 
   const publicTechnologies = project.technologies.filter(
     (technology) => !isPendingValue(technology),
@@ -240,6 +245,28 @@ export default async function ProjectDetailPage({
             </CaseSection>
           </article>
         </div>
+        <nav className="article-pagination" aria-label="上一个与下一个项目">
+          <div>
+            <span>上一个项目</span>
+            {previousProject ? (
+              <Link href={`/projects/${previousProject.slug}`}>
+                {previousProject.title}
+              </Link>
+            ) : (
+              <p>已经是第一个项目</p>
+            )}
+          </div>
+          <div>
+            <span>下一个项目</span>
+            {nextProject ? (
+              <Link href={`/projects/${nextProject.slug}`}>
+                {nextProject.title}
+              </Link>
+            ) : (
+              <p>已经是最后一个项目</p>
+            )}
+          </div>
+        </nav>
       </Container>
     </>
   );

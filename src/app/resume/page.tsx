@@ -6,6 +6,8 @@ import { profile } from "@/data/profile";
 import { contactLinks } from "@/data/contact";
 import { getFeaturedProjects } from "@/data/projects";
 import { skillGroups } from "@/data/skills";
+import { isPendingValue } from "@/lib/pending";
+import { getProjectStatusLabel } from "@/lib/project-status";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createPageMetadata({
@@ -28,11 +30,20 @@ export default function ResumePage() {
         <div className="resume-contacts">
           {contactLinks
             .filter((contact) => contact.href)
-            .map((contact) => (
-              <a key={contact.label} href={contact.href ?? undefined}>
-                {contact.value}
-              </a>
-            ))}
+            .map((contact) => {
+              const isExternal = contact.href?.startsWith("http");
+              return (
+                <a
+                  key={contact.label}
+                  href={contact.href ?? undefined}
+                  {...(isExternal
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                >
+                  {contact.value}
+                </a>
+              );
+            })}
         </div>
         <PrintResumeButton />
       </header>
@@ -44,23 +55,56 @@ export default function ResumePage() {
       </section>
       <section className="resume-section">
         <h2>项目实践</h2>
-        {getFeaturedProjects().map((project) => (
-          <article key={project.slug} className="resume-project">
-            <h3>
-              <Link href={`/projects/${project.slug}`}>{project.title}</Link>
-            </h3>
-            <p>{project.description}</p>
-            <p>
-              <strong>个人贡献：</strong>
-              {project.responsibilities.slice(0, 2).join("；")}。
-            </p>
-            {project.github ? (
-              <a className="resume-source" href={project.github}>
-                {project.github}
-              </a>
-            ) : null}
-          </article>
-        ))}
+        {getFeaturedProjects().map((project) => {
+          const publicTechnologies = project.technologies.filter(
+            (tech) => !isPendingValue(tech),
+          );
+          return (
+            <article key={project.slug} className="resume-project">
+              <div className="resume-project__header">
+                <h3>
+                  <Link href={`/projects/${project.slug}`}>{project.title}</Link>
+                </h3>
+                <span className="resume-project__meta">
+                  {project.category} · {getProjectStatusLabel(project.status)}
+                </span>
+              </div>
+              <p>{project.description}</p>
+              {publicTechnologies.length ? (
+                <p>
+                  <strong>技术栈：</strong>
+                  {publicTechnologies.join(" / ")}
+                </p>
+              ) : null}
+              <p>
+                <strong>个人贡献：</strong>
+                {project.responsibilities.join("；")}。
+              </p>
+              <div className="resume-project__links">
+                {project.github ? (
+                  <a
+                    className="resume-source"
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    源码：{project.github}
+                  </a>
+                ) : null}
+                {project.demo ? (
+                  <a
+                    className="resume-source"
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    演示：{project.demo}
+                  </a>
+                ) : null}
+              </div>
+            </article>
+          );
+        })}
       </section>
       <section className="resume-section">
         <h2>技能与实践方向</h2>

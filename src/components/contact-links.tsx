@@ -1,3 +1,4 @@
+import { CopyEmailButton } from "@/components/copy-email-button";
 import { contactLinks } from "@/data/contact";
 import { isPendingValue } from "@/lib/pending";
 
@@ -8,19 +9,35 @@ export function ContactLinks() {
 
   return (
     <div className="contact-links">
-      {availableLinks.map((item) => (
-        <div className="contact-link" key={item.label}>
-          <div>
-            <p>{item.label}</p>
-            {item.href ? (
-              <a href={item.href}>{item.value}</a>
-            ) : (
-              <strong>{item.value}</strong>
-            )}
-            <small>{item.description}</small>
+      {availableLinks.map((item) => {
+        const isMailto = item.href?.startsWith("mailto:");
+        const isExternal = item.href?.startsWith("http");
+
+        return (
+          <div className="contact-link" key={item.label}>
+            <div>
+              <p>{item.label}</p>
+              <div className="contact-link__value">
+                {item.href ? (
+                  <a
+                    href={item.href}
+                    {...(isExternal
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                  >
+                    {item.value}
+                    {isExternal ? <span aria-hidden="true"> ↗</span> : null}
+                  </a>
+                ) : (
+                  <strong>{item.value}</strong>
+                )}
+                {isMailto ? <CopyEmailButton email={item.value} /> : null}
+              </div>
+              <small>{item.description}</small>
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }

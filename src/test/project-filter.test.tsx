@@ -59,4 +59,12 @@ describe("项目筛选", () => {
       screen.getByRole("heading", { name: "Embodied Training Platform" }),
     ).toBeInTheDocument();
   });
+
+  it("不渲染没有任何项目的空分类按钮", () => {
+    render(<ProjectFilter projects={projectItems} />);
+
+    expect(
+      screen.queryByRole("button", { name: "交互与视觉设计" }),
+    ).not.toBeInTheDocument();
+  });
 });

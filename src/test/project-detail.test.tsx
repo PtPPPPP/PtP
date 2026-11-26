@@ -28,6 +28,9 @@ describe("求职项目详情", () => {
     );
     expect(screen.getByText(/不支持实盘交易/)).toBeInTheDocument();
     expect(screen.queryByText(/个人工作边界待补充/)).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("navigation", { name: "上一个与下一个项目" }),
+    ).toBeInTheDocument();
   });
 
   it("SNN 直接进入 AI 页面，明确网页贡献和截图实际状态", async () => {

@@ -18,7 +18,6 @@ await page.waitForTimeout(1500);
 const info = await page.evaluate(() => {
   const out = [];
   for (const el of document.querySelectorAll("*")) {
-    const rect = el.getBoundingClientRect();
     if (el.scrollWidth > el.clientWidth + 1) {
       const cs = getComputedStyle(el);
       out.push({

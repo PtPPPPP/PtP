@@ -10,11 +10,11 @@ function projectBySlug(slug: string) {
 }
 
 describe("项目体验链接", () => {
-  it("站内 Demo 在当前标签页打开", () => {
+  it("站内独立子站 Demo 在当前标签页使用原生路径打开", () => {
     render(<ProjectCard project={projectBySlug("finding-job")} />);
 
     const demoLink = screen.getByRole("link", { name: /在线体验/ });
-    expect(demoLink).toHaveAttribute("href", "/finding-jobs");
+    expect(demoLink).toHaveAttribute("href", "/finding-jobs/");
     expect(demoLink).not.toHaveAttribute("target");
   });
 

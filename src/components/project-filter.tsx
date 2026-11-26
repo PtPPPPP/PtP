@@ -10,9 +10,16 @@ import { useFilterSearchParams } from "@/lib/filter-search-params";
 import type { ProjectCategory, ProjectListItem } from "@/types/content";
 
 export function ProjectFilter({ projects }: { projects: ProjectListItem[] }) {
+  const activeCategories = useMemo(() => {
+    const used = new Set(projects.map((project) => project.category));
+    return projectCategories.filter(
+      (cat) => cat === "全部" || used.has(cat),
+    );
+  }, [projects]);
+
   const { query, category, setQuery, setCategory } = useFilterSearchParams<
     "全部" | ProjectCategory
-  >(projectCategories, "全部");
+  >(activeCategories, "全部");
 
   const filteredProjects = useMemo(() => {
     return projects.filter((project) => {
@@ -37,7 +44,7 @@ export function ProjectFilter({ projects }: { projects: ProjectListItem[] }) {
         query={query}
         onQueryChange={setQuery}
         categoriesAriaLabel="按分类筛选项目"
-        categories={projectCategories}
+        categories={activeCategories}
         category={category}
         onCategoryChange={setCategory}
       >

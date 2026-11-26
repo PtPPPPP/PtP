@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getProjectStatusLabel } from "@/lib/project-status";
-import { isInternalHref } from "@/lib/link";
+import { isInternalHref, isStandaloneSubsiteHref } from "@/lib/link";
 import { isPendingValue } from "@/lib/pending";
 import type { ProjectListItem } from "@/types/content";
 
@@ -56,9 +56,15 @@ export function ProjectCard({
           <div className="project-card__actions">
             {project.demo ? (
               isInternalHref(project.demo) ? (
-                <Link className="text-link" href={project.demo}>
-                  在线体验 <span aria-hidden="true">→</span>
-                </Link>
+                isStandaloneSubsiteHref(project.demo) ? (
+                  <a className="text-link" href={project.demo}>
+                    在线体验 <span aria-hidden="true">→</span>
+                  </a>
+                ) : (
+                  <Link className="text-link" href={project.demo}>
+                    在线体验 <span aria-hidden="true">→</span>
+                  </Link>
+                )
               ) : (
                 <a
                   className="text-link"
