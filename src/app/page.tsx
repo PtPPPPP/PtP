@@ -7,9 +7,9 @@ import { ProjectGrid } from "@/components/project-grid";
 import { SectionHeading } from "@/components/section-heading";
 import { profile } from "@/data/profile";
 import {
-  getFeaturedProjects,
+  getHomeFeaturedProjects,
+  jobEvidence,
   projects,
-  toProjectListItem,
 } from "@/data/projects";
 import { createPageMetadata } from "@/lib/metadata";
 
@@ -19,7 +19,7 @@ export const metadata: Metadata = createPageMetadata({
 });
 
 export default function HomePage() {
-  const featuredProjects = getFeaturedProjects().map(toProjectListItem);
+  const featuredProjects = getHomeFeaturedProjects();
 
   return (
     <Container className="page-shell home-page">
@@ -46,7 +46,18 @@ export default function HomePage() {
         <section className="home-direction" aria-labelledby="direction-heading">
           <h2 id="direction-heading">求职方向</h2>
           <div className="home-section__content">
-            <p>{profile.goal}</p>
+            <dl className="home-direction__evidence">
+              {jobEvidence.map((item) => (
+                <div key={item.role}>
+                  <dt>{item.role}</dt>
+                  <dd>
+                    <Link className="text-link" href={item.href}>
+                      {item.title}
+                    </Link>
+                  </dd>
+                </div>
+              ))}
+            </dl>
             <div className="section-action">
               <Link className="text-link" href="/about">
                 关于我 <span aria-hidden="true">→</span>
@@ -59,11 +70,7 @@ export default function HomePage() {
         </section>
       </div>
       <section className="home-contact" aria-labelledby="contact-heading">
-        <SectionHeading
-          id="contact-heading"
-
-          title="联系我"
-        />
+        <SectionHeading id="contact-heading" title="联系我" />
         <ContactLinks />
       </section>
     </Container>

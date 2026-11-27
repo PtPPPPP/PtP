@@ -59,7 +59,7 @@ export default async function ProjectDetailPage({
   const evidenceImages =
     project.evidenceReady && project.gallery?.length ? project.gallery : [];
   const evidenceLinks = project.evidenceLinks ?? [];
-  const evidenceOffset = evidenceImages.length || evidenceLinks.length ? 1 : 0;
+  const hasEvidence = evidenceImages.length > 0 || evidenceLinks.length > 0;
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -131,35 +131,33 @@ export default async function ProjectDetailPage({
 
         <div className="case-study__body">
           <article className="case-study__content">
-            <CaseSection number={1} title="项目概览">
+            <CaseSection title="项目概览">
               <p>{project.background}</p>
             </CaseSection>
-            <CaseSection number={2} title="我的工作">
-              <ul>
-                {project.responsibilities.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </CaseSection>
-            {evidenceOffset ? (
-              <CaseSection number={3} title="演示与验证材料">
+            <CaseList title="我的工作" items={project.responsibilities} />
+            {hasEvidence ? (
+              <CaseSection title="演示与验证材料">
                 {evidenceLinks.length ? (
                   <div className="evidence-links">
-                    {evidenceLinks.map((evidence) => (
-                      <div key={evidence.href}>
-                        <h3>
-                          <a
-                            className="text-link"
-                            href={evidence.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            {evidence.title} <span aria-hidden="true">↗</span>
-                          </a>
-                        </h3>
-                        <p>{evidence.description}</p>
-                      </div>
-                    ))}
+                    {evidenceLinks.map((evidence) => {
+                      const external = !isInternalHref(evidence.href);
+                      return (
+                        <div key={evidence.href}>
+                          <h3>
+                            <Link
+                              className="text-link"
+                              href={evidence.href}
+                              target={external ? "_blank" : undefined}
+                              rel={external ? "noopener noreferrer" : undefined}
+                            >
+                              {evidence.title}
+                              {external && <span aria-hidden="true">↗</span>}
+                            </Link>
+                          </h3>
+                          <p>{evidence.description}</p>
+                        </div>
+                      );
+                    })}
                   </div>
                 ) : null}
                 {evidenceImages.length ? (
@@ -186,33 +184,35 @@ export default async function ProjectDetailPage({
                 ) : null}
               </CaseSection>
             ) : null}
-            <CaseSection number={3 + evidenceOffset} title="要解决的问题">
+            <CaseSection title="要解决的问题">
               <p>{project.problem}</p>
             </CaseSection>
-            <CaseSection number={4 + evidenceOffset} title="方案与实现思路">
-              <div className="challenge-list">
-                {project.challenges.map((challenge) => (
-                  <div key={challenge.problem}>
-                    <p>
-                      <strong>问题</strong>
-                      {challenge.problem}
-                    </p>
-                    <p>
-                      <strong>处理</strong>
-                      {challenge.solution}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </CaseSection>
-            <CaseSection number={5 + evidenceOffset} title="核心功能">
+            {project.challenges.length > 0 && (
+              <CaseSection id="approach" title="方案与实现思路">
+                <div className="challenge-list">
+                  {project.challenges.map((challenge) => (
+                    <div key={challenge.problem}>
+                      <p>
+                        <strong>问题</strong>
+                        {challenge.problem}
+                      </p>
+                      <p>
+                        <strong>处理</strong>
+                        {challenge.solution}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </CaseSection>
+            )}
+            <CaseSection title="核心功能">
               <ul className="feature-list">
                 {project.features.map((feature) => (
                   <li key={feature}>{feature}</li>
                 ))}
               </ul>
             </CaseSection>
-            <CaseSection number={6 + evidenceOffset} title="系统架构与流程">
+            <CaseSection title="系统架构与流程">
               <ol className="architecture-list">
                 {project.architecture.map((step, index) => (
                   <li key={step}>
@@ -222,27 +222,9 @@ export default async function ProjectDetailPage({
                 ))}
               </ol>
             </CaseSection>
-            <CaseSection number={7 + evidenceOffset} title="项目亮点">
-              <ul>
-                {project.highlights.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </CaseSection>
-            <CaseSection number={8 + evidenceOffset} title="当前限制">
-              <ul>
-                {project.limitations.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </CaseSection>
-            <CaseSection number={9 + evidenceOffset} title="后续计划">
-              <ul>
-                {project.nextSteps.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </CaseSection>
+            <CaseList title="项目亮点" items={project.highlights} />
+            <CaseList title="当前限制" items={project.limitations} />
+            <CaseList title="后续计划" items={project.nextSteps} />
           </article>
         </div>
         <nav className="article-pagination" aria-label="上一个与下一个项目">
@@ -272,19 +254,32 @@ export default async function ProjectDetailPage({
   );
 }
 
+function CaseList({ title, items }: { title: string; items: string[] }) {
+  if (!items.length) return null;
+  return (
+    <CaseSection title={title}>
+      <ul>
+        {items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </CaseSection>
+  );
+}
+
 function CaseSection({
-  number,
+  id,
   title,
   children,
 }: {
-  number: number;
+  id?: string;
   title: string;
   children: React.ReactNode;
 }) {
   return (
-    <section className="case-section">
+    <section id={id} className="case-section">
       <div className="case-section__title">
-        <span aria-hidden="true">{String(number).padStart(2, "0")}</span>
+        <span aria-hidden="true" />
         <h2>{title}</h2>
       </div>
       <div className="case-section__content">{children}</div>

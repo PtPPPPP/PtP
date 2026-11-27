@@ -15,6 +15,15 @@ export type ProjectCategory =
   | "量化与系统工程"
   | "交互与视觉设计";
 
+export interface ProjectFeature {
+  homeOrder: number;
+  summary: string;
+  lead?: {
+    subtitle: string;
+    article: { title: string; href: string };
+  };
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -24,7 +33,7 @@ export interface Project {
   tags: string[];
   technologies: string[];
   status: ProjectStatus;
-  featured: boolean;
+  featured: ProjectFeature | false;
   evidenceReady: boolean;
   year: string;
   github: string | null;
@@ -57,7 +66,8 @@ export type ProjectListItem = Pick<
   | "year"
   | "demo"
   | "github"
->;
+> &
+  Partial<Pick<Project, "featured">>;
 
 export interface BlogFrontmatter {
   title: string;

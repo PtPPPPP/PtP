@@ -71,6 +71,56 @@ async function waitForStableVisualState(page) {
   });
 }
 
+async function checkRecoveryArticle(page, width) {
+  await page.setViewportSize({ width, height: 844 });
+  await page.goto(baseUrl);
+  await page.getByRole("link", { name: "看抽奖中断后如何恢复" }).click();
+  await page.waitForURL(
+    new URL("/blog/signal-hunt-commit-before-animation", baseUrl).href,
+  );
+  await waitForStableVisualState(page);
+
+  const layout = await page
+    .locator(".article-layout > .prose")
+    .evaluate((article) => {
+      function canScrollHorizontally(element) {
+        element.scrollLeft = element.scrollWidth;
+        const moved = element.scrollLeft > 0;
+        element.scrollLeft = 0;
+        return moved;
+      }
+      const column = article.parentElement.getBoundingClientRect();
+      const prose = article.getBoundingClientRect();
+      return {
+        viewport: document.documentElement.clientWidth,
+        pageWidth: document.documentElement.scrollWidth,
+        proseWidth: article.clientWidth,
+        fitsColumn:
+          prose.left >= column.left && prose.right <= column.right + 1,
+        codeScrolls: [...article.querySelectorAll("pre")].some(
+          canScrollHorizontally,
+        ),
+        tableScrolls: [...article.querySelectorAll("table")].some(
+          canScrollHorizontally,
+        ),
+      };
+    });
+  if (
+    layout.pageWidth !== width ||
+    layout.viewport !== width ||
+    !layout.fitsColumn ||
+    !layout.codeScrolls ||
+    !layout.tableScrolls
+  ) {
+    throw new Error(
+      `${width}px 抽奖复盘正文或局部横向滚动异常：${JSON.stringify(layout)}`,
+    );
+  }
+  console.log(
+    `${width}px 首页直达抽奖复盘，正文 ${layout.proseWidth}px，代码与表格可独立横滑`,
+  );
+}
+
 async function findCjkHeadingWrapProblems(page) {
   return page.evaluate(() => {
     const segmenter = new Intl.Segmenter("zh-CN", { granularity: "word" });
@@ -140,6 +190,10 @@ const browser = await chromium.launch({ executablePath, headless: true });
 const page = await browser.newPage();
 
 try {
+  for (const width of [375, 390]) {
+    await checkRecoveryArticle(page, width);
+  }
+
   for (const route of routes) {
     const response = await page.goto(`${baseUrl}${route}`, {
       waitUntil: "load",
@@ -192,7 +246,8 @@ try {
         return {
           hasIdentity: intro?.querySelector("h1")?.textContent === "黄柏霖",
           hasWork: Boolean(cta && work?.querySelector(".project-card")),
-          workTop: work?.getBoundingClientRect().top,
+          titleBottom: work?.querySelector("h3")?.getBoundingClientRect()
+            .bottom,
           hasVideo: Boolean(document.querySelector("video")),
           navPosition: mainNav ? getComputedStyle(mainNav).position : null,
         };
@@ -207,8 +262,10 @@ try {
           "首页身份、作品入口或共享导航异常：" + JSON.stringify(home),
         );
       }
-      if (home.workTop == null || home.workTop >= viewport.height) {
-        throw new Error(viewport.viewportName + "px 首页首屏未露出作品区域");
+      if (home.titleBottom == null || home.titleBottom > viewport.height) {
+        throw new Error(
+          viewport.viewportName + "px 首页首屏未完整显示首个项目标题",
+        );
       }
     }
     const layout = await page.evaluate(() => ({
@@ -329,6 +386,19 @@ try {
       );
       if ((await searchInput.inputValue()) !== "FastAPI") {
         throw new Error("从项目详情返回后没有恢复筛选状态");
+      }
+      await searchInput.fill("Electron");
+      await page.waitForURL((url) => url.searchParams.get("q") === "Electron");
+      await page.reload();
+      await page.waitForFunction(
+        () =>
+          document.querySelector('input[type="search"]')?.value === "Electron",
+      );
+      const results = await page
+        .locator(".project-card h3 a")
+        .allTextContents();
+      if (results.length !== 1 || !results[0].includes("SIGNAL-HUNT")) {
+        throw new Error("刷新后未恢复 Electron 对应的项目结果");
       }
       await searchInput.fill("");
     }

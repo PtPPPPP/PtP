@@ -1,6 +1,7 @@
 import type {
   Project,
   ProjectCategory,
+  ProjectFeature,
   ProjectListItem,
 } from "@/types/content";
 import {
@@ -17,6 +18,29 @@ export const projectCategories: Array<"全部" | ProjectCategory> = [
   "Web 与产品开发",
   "量化与系统工程",
   "交互与视觉设计",
+];
+
+const signalHuntReview = {
+  title: "看抽奖中断后如何恢复",
+  href: "/blog/signal-hunt-commit-before-animation",
+  description:
+    "从一次被打断的抽奖，看结果、会话和库存如何一起保存，以及恢复时要核对哪些断言。",
+};
+
+const okxReview = {
+  title: "模拟盘订单超时后，如何避免重复提交",
+  href: "/blog/okx-unknown-order-freeze",
+  description:
+    "从提交超时开始，跟踪原订单号的查询、冻结新单的条件和恢复后的对账流程。",
+};
+
+export const jobEvidence = [
+  { role: "测试开发", title: okxReview.title, href: okxReview.href },
+  {
+    role: "产品经理",
+    title: "成绩同步失败时，读者还能核对什么",
+    href: "/projects/stdm#approach",
+  },
 ];
 
 export const projects: Project[] = [
@@ -37,7 +61,11 @@ export const projects: Project[] = [
       "Playwright",
     ],
     status: "mvp",
-    featured: true,
+    featured: {
+      homeOrder: 4,
+      summary:
+        "我负责网页搭建，梳理社团介绍、AI 工作台和实验页面之间的导航，并完成桌面与手机端的响应式布局。",
+    },
     evidenceReady: true,
     gallery: ["/images/projects/snn-ai.jpg"],
     galleryCaptions: [
@@ -118,13 +146,19 @@ export const projects: Project[] = [
       "Vitest",
     ],
     status: "mvp",
-    featured: true,
+    featured: {
+      homeOrder: 1,
+      summary:
+        "展会抽奖时，即使有人在动画中途刷新，恢复后仍会显示同一奖品，库存只扣一次。我把结果保存和动画播放拆开，用重复点击和中断恢复的测试用例核对抽奖记录与库存。",
+      lead: { subtitle: "线下活动抽奖系统", article: signalHuntReview },
+    },
     evidenceReady: true,
     gallery: ["/images/projects/signal-hunt.jpg"],
     galleryCaptions: [
       "2026-10-26 公开管理端截图：无活动时的概览、库存与配置告警，不包含真实参与者记录。",
     ],
     evidenceLinks: [
+      signalHuntReview,
       {
         title: "抽奖规则与验证入口",
         description:
@@ -199,7 +233,11 @@ export const projects: Project[] = [
       "Mypy",
     ],
     status: "mvp",
-    featured: true,
+    featured: {
+      homeOrder: 2,
+      summary:
+        "模拟盘订单超时后，我让系统只按原订单号查询，并在结果未确认时暂停新单，避免重复提交。",
+    },
     evidenceReady: false,
     year: "时间待补充",
     github: "https://github.com/PtPPPPP/OKX",
@@ -230,6 +268,7 @@ export const projects: Project[] = [
       "负责自动化测试、类型与静态检查，以及复现和验收文档整理",
     ],
     evidenceLinks: [
+      okxReview,
       {
         title: "订单状态机与幂等",
         description:
@@ -474,7 +513,11 @@ export const projects: Project[] = [
     tags: ["数据可视化", "信息导航", "前端产品"],
     technologies: ["React", "TypeScript", "Vite", "Tailwind CSS"],
     status: "mvp",
-    featured: true,
+    featured: {
+      homeOrder: 3,
+      summary:
+        "我在成绩同步失败时保留上次记录，并把来源、更新时间和人工核验状态放在成绩旁，方便读者核对。",
+    },
     evidenceReady: true,
     gallery: ["/images/projects/stdm.jpg"],
     galleryCaptions: [
@@ -485,7 +528,7 @@ export const projects: Project[] = [
         title: "数据流与人工核验规则",
         description:
           "查看记录来源、核验状态、自动同步失败保留旧数据的处理方式，以及手动导入流程。",
-        href: "https://github.com/PtPPPPP/stdm#数据流说明",
+        href: "https://github.com/PtPPPPP/stdm/blob/e3305e6495c3e72044ce75512b364a0597253a44/README.md#-自动同步数据流程",
       },
     ],
     year: "时间待补充",
@@ -525,7 +568,7 @@ export const projects: Project[] = [
       {
         problem: "官方页面结构变化或 JS 渲染会让自动解析失败。",
         solution:
-          "同步失败时保留旧数据并输出审计报告，另提供手动导入流程作为兜底。",
+          "同步失败时保留上次成绩并记录失败原因。成绩旁显示来源链接、来源更新时间和人工核验状态，读者可以据此判断是否需要回到原始记录核对。",
       },
     ],
     nextSteps: ["完善数据核验覆盖", "评估部署可选 REST 后端"],
@@ -549,6 +592,14 @@ export const projects: Project[] = [
     year: "时间待补充",
     github: "https://github.com/PtPPPPP/finding_jobs",
     demo: "/finding-jobs/",
+    evidenceLinks: [
+      {
+        title: "查看选岗流程与信息核验的设计取舍",
+        description:
+          "项目复盘记录了岗位与公司的关联依据、核验时间，以及分享链接恢复哪些筛选条件。",
+        href: "https://github.com/PtPPPPP/finding_jobs/blob/2f2f517e3fd96e5ddfc0f8a7b654a8fb8387cc72/docs/case-study.md",
+      },
+    ],
     background:
       "求职信息往往散落在不同来源，缺少统一字段会增加查找、比较和回顾成本。项目先用静态产品验证信息结构是否有效。",
     problem:
@@ -568,14 +619,16 @@ export const projects: Project[] = [
     highlights: ["用字段完整性检查减少信息缺漏"],
     challenges: [
       {
-        problem: "详细问题与解决过程尚未提供。",
-        solution: "待补充。",
+        problem:
+          "公司业务和某个岗位方向相关，读者容易把这种关联理解成一个正在招聘的职位。",
+        solution:
+          "先展示岗位职责和比较维度，再说明公司与方向的关联理由。公司记录附公开来源与核验时间，读者可以到官方招聘页确认机会。",
       },
     ],
-    nextSteps: ["补充项目截图", "补充数据来源与维护方式"],
+    nextSteps: [],
     limitations: [
-      "当前主要用于信息整理和产品验证",
-      "在线体验版部署在本站 /finding-jobs/ 子路径，开发环境需先运行 npm run build 生成",
+      "这份静态导航用于比较岗位方向，信息由公开资料整理。具体职位、地点和招聘批次以公司官方页面为准。",
+      "投递在公司官方渠道完成，本站不接收简历或代为投递。",
     ],
   },
 ];
@@ -584,8 +637,17 @@ export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
 }
 
-export function getFeaturedProjects(): Project[] {
-  return projects.filter((project) => project.featured);
+export function getFeaturedProjects() {
+  return projects.filter(
+    (project): project is Project & { featured: ProjectFeature } =>
+      Boolean(project.featured),
+  );
+}
+
+export function getHomeFeaturedProjects() {
+  return getFeaturedProjects().sort(
+    (a, b) => a.featured.homeOrder - b.featured.homeOrder,
+  );
 }
 
 export function toProjectListItem(project: Project): ProjectListItem {

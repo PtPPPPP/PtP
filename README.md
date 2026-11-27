@@ -62,7 +62,9 @@ src/test/                  单元测试与关键页面渲染测试
 
 ## 新增项目
 
-首页精选按 SNN、SIGNAL-HUNT、OKX、Diamond Track Atlas（stdm）的顺序展示，分别突出 AI 应用、桌面应用可靠性、量化研究工程和可溯源数据可视化。其他项目继续保留在作品索引中；精选由 `src/data/projects.ts` 的 `featured` 字段控制，顺序沿用数组顺序。
+首页以 SIGNAL-HUNT 的抽奖中断恢复复盘为主入口，随后展示 OKX、Diamond Track Atlas（stdm）和 SNN 的个人贡献。在 `src/data/projects.ts` 中，精选项目通过 `featured.homeOrder` 和 `featured.summary` 单独编排首页。经历页和简历页仍按项目数组顺序读取精选项目。
+
+首页的桌面与手机截图、文章横向滚动检查、筛选刷新和 A4 打印结果见[本地验收记录](docs/portfolio-verification.md)。
 
 这四项的介绍依据各自 GitHub README 整理与核对。2026-10-26 本人确认：OKX 全部由本人负责，SNN 个人贡献为网页搭建。SNN 保留原详情路径 `/projects/snn-community-website`；OKX 仅介绍研究、回测与受控模拟盘能力。未确认的项目日期不在页面中显示，经历页复用精选项目的已确认内容。
 

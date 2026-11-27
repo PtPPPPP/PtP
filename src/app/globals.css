@@ -275,11 +275,6 @@ h3 {
 .home-intro__summary {
   max-width: var(--article-width);
 }
-.home-intro__description {
-  margin-block: 12px;
-  font-size: 17px;
-  line-height: 1.85;
-}
 .home-intro__role {
   font-size: var(--text-small);
   color: var(--color-text-secondary);
@@ -324,9 +319,19 @@ h3 {
   gap: 40px;
   margin-top: var(--section-space);
 }
-.home-section__content > p {
-  max-width: var(--article-width);
+.home-direction__evidence,
+.home-direction__evidence dd {
+  margin: 0;
+}
+.home-direction__evidence > div {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: 16px;
+}
+.home-direction__evidence dt {
   color: var(--color-text-secondary);
+  font-size: var(--text-small);
 }
 .home-notes {
   list-style: none;
@@ -441,19 +446,51 @@ h3 {
   flex-wrap: wrap;
   gap: 16px;
 }
+.project-card--lead,
+.project-card--featured {
+  display: block;
+}
+.project-card--lead h3 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  font-size: clamp(1.65rem, 3vw, 2rem);
+}
+.project-card--lead h3 span {
+  font-size: var(--text-lead);
+  color: var(--color-text-secondary);
+  letter-spacing: normal;
+}
+.project-card--lead .project-card__description {
+  max-width: 39em;
+  margin-block: 12px;
+  color: var(--color-text-primary);
+  font-size: var(--text-lead);
+}
+.project-card--lead .project-card__actions {
+  gap: 4px 24px;
+  align-items: baseline;
+}
+.project-card__review {
+  font-size: var(--text-lead);
+  font-weight: var(--weight-medium);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.project-card__display {
+  color: var(--color-text-secondary);
+}
+.project-card--featured {
+  padding-block: 18px;
+}
 .project-card--featured h3 {
-  font-size: 22px;
+  font-size: 20px;
 }
 .project-card--featured .project-card__body {
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "title" "description" "meta" "stack" "actions";
-  gap: 6px;
-}
-.project-card--featured .project-card__meta {
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-  padding-top: 0;
+  grid-template-areas: "title" "description" "stack";
+  gap: 4px;
 }
 .project-card--featured .project-card__stack {
   margin-top: 2px;
@@ -640,8 +677,10 @@ h3 {
 }
 .case-study__content {
   min-width: 0;
+  counter-reset: case-section;
 }
 .case-section {
+  counter-increment: case-section;
   display: grid;
   grid-template-columns: var(--label-width) minmax(0, 1fr);
   gap: var(--content-gap);
@@ -653,6 +692,9 @@ h3 {
   margin-bottom: 4px;
   color: var(--color-text-muted);
   font: 12px var(--font-mono);
+}
+.case-section__title > span::before {
+  content: counter(case-section, decimal-leading-zero);
 }
 .case-section__title h2 {
   font-size: var(--text-body);
@@ -850,12 +892,12 @@ h3 {
   position: sticky;
   top: 24px;
 }
-.article-layout > article {
+.article-layout > .prose {
   grid-column: 1;
   grid-row: 1;
+  width: min(100%, var(--article-width));
 }
-.article-layout > *,
-.prose {
+.article-layout > * {
   min-width: 0;
   max-width: 100%;
 }
@@ -1095,7 +1137,7 @@ h3 {
   color: var(--color-text-secondary);
 }
 .prose {
-  max-width: var(--article-width);
+  overflow-wrap: anywhere;
   color: var(--color-text-secondary);
   font-size: var(--text-body);
   line-height: 1.85;
@@ -1277,9 +1319,6 @@ h3 {
   .site-nav > .container {
     gap: 16px;
   }
-  .home-intro__summary > p:not(.home-intro__role) {
-    font-size: 16px;
-  }
   .home-intro {
     padding-bottom: 36px;
   }
@@ -1303,9 +1342,6 @@ h3 {
     flex-wrap: wrap;
     gap: 4px 16px;
     padding: 0;
-  }
-  .project-card--featured .project-card__body {
-    grid-template-columns: minmax(0, 1fr);
   }
   .filter-panel {
     grid-template-columns: minmax(0, 1fr);
@@ -1362,8 +1398,9 @@ h3 {
   .home-intro__name {
     margin: 0;
   }
-  .home-intro__summary > p:not(.home-intro__role) {
-    margin-block: 8px;
+  .home-intro__summary > .home-intro__goal {
+    margin-block: 4px;
+    font-size: 22px;
   }
   .page-intro {
     margin-bottom: 28px;
@@ -1383,9 +1420,6 @@ h3 {
   .project-card {
     grid-template-columns: 22px minmax(0, 1fr);
     gap: 10px;
-  }
-  .project-card--featured h3 {
-    font-size: 21px;
   }
   .project-card__arrow {
     margin-left: 5px;

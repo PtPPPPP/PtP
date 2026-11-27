@@ -14,7 +14,6 @@ export function HomeIntro() {
         <p className="home-intro__role">{profile.role}</p>
         <p className="home-intro__goal">{profile.headline}</p>
         <p className="home-intro__availability">{profile.jobSearch}</p>
-        <p className="home-intro__description">{profile.introduction}</p>
         <div className="section-action">
           <Link className="text-link" href="#selected-work">
             查看我的作品 <span aria-hidden="true">↓</span>

@@ -13,6 +13,33 @@ export function ProjectCard({
   variant?: "featured" | "full";
   number?: number;
 }) {
+  const feature = variant === "featured" && project.featured;
+  if (feature && feature.lead) {
+    const { subtitle, article } = feature.lead;
+    return (
+      <article className="project-card project-card--lead">
+        <h3>
+          {project.title} <span>{subtitle}</span>
+        </h3>
+        <p className="project-card__description">{feature.summary}</p>
+        <div className="project-card__actions">
+          <Link className="text-link project-card__review" href={article.href}>
+            {article.title}
+          </Link>
+          {project.demo ? (
+            <a
+              className="text-link project-card__display"
+              href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              打开展示屏
+            </a>
+          ) : null}
+        </div>
+      </article>
+    );
+  }
   const publicTechnologies = project.technologies.filter(
     (technology) => !isPendingValue(technology),
   );
@@ -25,7 +52,7 @@ export function ProjectCard({
 
   return (
     <article className={`project-card project-card--${variant}`}>
-      {number ? (
+      {number && !feature ? (
         <span className="project-card__number" aria-hidden="true">
           {String(number).padStart(2, "0")}
         </span>
@@ -39,20 +66,24 @@ export function ProjectCard({
             </span>
           </Link>
         </h3>
-        <p className="project-card__description">{project.description}</p>
-        <p className="project-card__meta">
-          {meta.map((item) => (
-            <span key={item}>{item}</span>
-          ))}
+        <p className="project-card__description">
+          {feature ? feature.summary : project.description}
         </p>
+        {!feature && (
+          <p className="project-card__meta">
+            {meta.map((item) => (
+              <span key={item}>{item}</span>
+            ))}
+          </p>
+        )}
         {publicTechnologies.length ? (
           <div className="project-card__stack">
-            {publicTechnologies.slice(0, 6).map((technology) => (
+            {publicTechnologies.slice(0, feature ? 3 : 6).map((technology) => (
               <span key={technology}>{technology}</span>
             ))}
           </div>
         ) : null}
-        {project.demo || project.github ? (
+        {!feature && (project.demo || project.github) ? (
           <div className="project-card__actions">
             {project.demo ? (
               isInternalHref(project.demo) ? (

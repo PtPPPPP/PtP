@@ -102,7 +102,9 @@ export function getActivePrizePool(prizes, pacingContext = {}) {
 
 ## 我是怎么验证的
 
-按 `docs/reliability.md` 记录的 2026-07-14 验收结果：
+刷新恢复用例会比对刷新前后的奖品名称，再检查抽奖记录仍只有一条、库存总扣减仍为一件。[查看恢复测试的断言](https://github.com/PtPPPPP/SIGNAL-HUNT/blob/4b82fdfef933c73bf923b24f578578be9ecde5b3/e2e/draw-flow.spec.ts#L14-L37)
+
+下表摘自 [2026-07-14 的验收记录](https://github.com/PtPPPPP/SIGNAL-HUNT/blob/4b82fdfef933c73bf923b24f578578be9ecde5b3/docs/reliability.md#当前自动化结果)。
 
 | 层级 | 覆盖内容 | 记录结果 |
 | --- | --- | --- |

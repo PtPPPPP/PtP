@@ -73,23 +73,33 @@ describe("关键页面渲染", () => {
         .getAllByRole("heading", { level: 3 })
         .map((heading) => heading.textContent),
     ).toEqual([
-      "SNN AI 工作台与交互实验室→",
-      "SIGNAL-HUNT→",
+      "SIGNAL-HUNT 线下活动抽奖系统",
       "OKX 量化研究与回测系统→",
       "Diamond Track Atlas→",
+      "SNN AI 工作台与交互实验室→",
     ]);
+    const lead = within(featured.getAllByRole("article")[0]);
+    expect(
+      lead.getByRole("link", { name: "看抽奖中断后如何恢复" }),
+    ).toHaveAttribute("href", "/blog/signal-hunt-commit-before-animation");
+    expect(lead.getByRole("link", { name: "打开展示屏" })).toHaveAttribute(
+      "href",
+      "https://lottery.berl1n.xyz/display",
+    );
+    expect(lead.getAllByRole("link")).toHaveLength(2);
+    expect(
+      featured.getByText(/我负责网页搭建.*导航.*响应式/),
+    ).toBeInTheDocument();
+    expect(
+      featured.getByText(/成绩同步失败.*上次记录.*核验状态/),
+    ).toBeInTheDocument();
     expect(
       screen.queryByRole("region", { name: "最近记录" }),
     ).not.toBeInTheDocument();
     expect(
       screen.queryByRole("link", { name: /全部记录/ }),
     ).not.toBeInTheDocument();
-    for (const slug of [
-      "snn-community-website",
-      "signal-hunt",
-      "okx",
-      "stdm",
-    ]) {
+    for (const slug of ["snn-community-website", "okx", "stdm"]) {
       expect(
         featured
           .getAllByRole("link")
@@ -144,6 +154,16 @@ describe("关键页面渲染", () => {
     ).toHaveAttribute("href", "/projects/okx");
     expect(screen.queryByText(/时间待补充/)).not.toBeInTheDocument();
     expect(screen.queryByText("实习与其他实践经历")).not.toBeInTheDocument();
+    expect(
+      screen
+        .getAllByRole("link", { name: /查看项目与验证材料/ })
+        .map((link) => link.getAttribute("href")),
+    ).toEqual([
+      "/projects/snn-community-website",
+      "/projects/signal-hunt",
+      "/projects/okx",
+      "/projects/stdm",
+    ]);
   });
 
   it("简历页展示完整个人贡献（含测试开发与工作边界）及技术栈", () => {
@@ -151,9 +171,17 @@ describe("关键页面渲染", () => {
     expect(
       screen.getByText(/负责自动化测试、类型与静态检查/),
     ).toBeInTheDocument();
-    expect(
-      screen.getByText(/个人贡献范围为网页搭建/),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/个人贡献范围为网页搭建/)).toBeInTheDocument();
     expect(screen.getAllByText(/技术栈：/).length).toBeGreaterThanOrEqual(4);
+    expect(
+      screen
+        .getAllByRole("heading", { level: 3 })
+        .map((heading) => heading.textContent),
+    ).toEqual([
+      "SNN AI 工作台与交互实验室",
+      "SIGNAL-HUNT",
+      "OKX 量化研究与回测系统",
+      "Diamond Track Atlas",
+    ]);
   });
 });
