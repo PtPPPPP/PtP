@@ -495,6 +495,86 @@ h3 {
 .project-card--featured .project-card__stack {
   margin-top: 2px;
 }
+/* Lab index: standalone web projects linked from /lab. */
+.lab-index {
+  border-top: 1px solid var(--color-border-strong);
+}
+.lab-card {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 16px;
+  padding-block: var(--row-space);
+  border-bottom: 1px solid var(--color-border);
+}
+.lab-card__index {
+  padding-top: 5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+.lab-card__body {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.lab-card__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+.lab-card h2 {
+  font-size: var(--text-project);
+  letter-spacing: -0.025em;
+}
+.lab-card h2 a {
+  transition: color var(--transition-fast);
+}
+.lab-card h2 a:hover {
+  color: var(--color-accent);
+}
+.lab-card__arrow {
+  display: inline-block;
+  margin-left: 8px;
+  color: var(--color-text-muted);
+  font-size: 0.65em;
+  vertical-align: 0.15em;
+  transition: transform var(--transition-fast);
+}
+.lab-card h2 a:hover .lab-card__arrow {
+  transform: translate(2px, -2px);
+}
+.lab-card__kind {
+  padding: 2px 8px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  color: var(--color-text-tertiary);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.lab-card__description {
+  max-width: var(--article-width);
+  color: var(--color-text-secondary);
+}
+.lab-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 2px;
+}
+.lab-card__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 0;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  list-style: none;
+}
 .tag-row {
   display: flex;
   flex-wrap: wrap;
@@ -1422,6 +1502,13 @@ h3 {
     gap: 10px;
   }
   .project-card__arrow {
+    margin-left: 5px;
+  }
+  .lab-card {
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .lab-card__arrow {
     margin-left: 5px;
   }
   .blog-card {

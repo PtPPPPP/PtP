@@ -1,10 +1,12 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import HomePage from "@/app/page";
+import LabPage from "@/app/lab/page";
 import ProjectsPage from "@/app/projects/page";
 import ExperiencePage from "@/app/experience/page";
 import ResumePage from "@/app/resume/page";
 import { SiteNav } from "@/components/site-nav";
+import { labProjects } from "@/data/lab";
 import { projects } from "@/data/projects";
 
 vi.mock("next/navigation", () => ({
@@ -141,6 +143,29 @@ describe("关键页面渲染", () => {
         screen.getByRole("heading", { name: project.title }),
       ).toBeInTheDocument();
     }
+  });
+
+  it("实验室页列出网页项目并链接到独立站点", () => {
+    render(<LabPage />);
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: "实验室" }),
+    ).toBeInTheDocument();
+    for (const project of labProjects) {
+      expect(
+        screen.getByRole("heading", { level: 2, name: project.title }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("link", {
+          name: `打开项目：${project.title}（新标签页）`,
+        }),
+      ).toHaveAttribute("href", project.href);
+    }
+    expect(
+      screen
+        .getAllByRole("link")
+        .filter((link) => link.getAttribute("target") === "_blank"),
+    ).toHaveLength(labProjects.length * 2);
   });
 
   it("经历页展示已确认教育信息与四个精选项目，不公开未知项目日期", () => {

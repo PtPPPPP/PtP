@@ -79,6 +79,10 @@ SNN、SIGNAL-HUNT、stdm 的截图来自 2026-10-26 实际公开页面：分别�
 
 项目详情页、SEO 元数据和 sitemap 会根据数据自动生成，不需要新建页面。
 
+## 新增实验室条目
+
+`/lab` 集中展示独立部署的小型网页项目（人格测试、数据图鉴等），条目维护在 `src/data/lab.ts` 的 `labProjects` 数组。`href` 必须是线上可访问的 HTTPS 地址，卡片会以新标签页打开；`kind` 用短标签说明项目类型，`technologies` 只列真实用到的技术。站点导航、sitemap 与响应式冒烟检查已包含 `/lab`；新增条目后运行 `npm run test` 和 `npm run visual:check`。
+
 ## 新增博客文章
 
 在 `content/blog/` 新建 `.md` 文件，文件名会成为文章 slug。需要包含以下 frontmatter：

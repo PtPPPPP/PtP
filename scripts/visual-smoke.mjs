@@ -28,6 +28,7 @@ if (!executablePath) {
 const routes = [
   "/",
   "/projects",
+  "/lab",
   "/projects/aiot-greenhouse",
   "/experience",
   "/blog",
@@ -40,6 +41,7 @@ const routes = [
 const visualRoutes = [
   { name: "home", route: "/" },
   { name: "projects", route: "/projects" },
+  { name: "lab", route: "/lab" },
   { name: "project-detail", route: "/projects/aiot-greenhouse" },
   { name: "experience", route: "/experience" },
   { name: "blog", route: "/blog" },
