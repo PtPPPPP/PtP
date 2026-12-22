@@ -17,6 +17,7 @@ export const projectCategories: Array<"全部" | ProjectCategory> = [
   "AIoT 与自动化",
   "Web 与产品开发",
   "量化与系统工程",
+  "固件与系统工程",
   "交互与视觉设计",
 ];
 
@@ -34,14 +35,8 @@ const okxReview = {
     "从提交超时开始，跟踪原订单号的查询、冻结新单的条件和恢复后的对账流程。",
 };
 
-export const jobEvidence = [
-  { role: "测试开发", title: okxReview.title, href: okxReview.href },
-  {
-    role: "产品经理",
-    title: "成绩同步失败时，读者还能核对什么",
-    href: "/projects/stdm#approach",
-  },
-];
+export const jobEvidence: Array<{ role: string; title: string; href: string }> =
+  [];
 
 export const projects: Project[] = [
   {
@@ -88,7 +83,7 @@ export const projects: Project[] = [
         href: "https://snnai.cn/play/rocket",
       },
     ],
-    year: "时间待补充",
+    year: "2026.07 – 2026.12",
     github: "https://github.com/PtPPPPP/snn",
     demo: "https://snnai.cn/learn",
     background:
@@ -156,7 +151,7 @@ export const projects: Project[] = [
     status: "mvp",
     featured: false,
     evidenceReady: false,
-    year: "时间待补充",
+    year: "2026.08 – 2026.12",
     github: "https://github.com/PtPPPPP/focussend-assistant",
     demo: null,
     background:
@@ -248,7 +243,7 @@ export const projects: Project[] = [
         href: "https://github.com/PtPPPPP/SIGNAL-HUNT#数据与抽奖规则",
       },
     ],
-    year: "时间待补充",
+    year: "2026.07 – 2026.12",
     github: "https://github.com/PtPPPPP/SIGNAL-HUNT",
     demo: getSignalHuntUrl(),
     admin: getSignalHuntAdminUrl(),
@@ -322,7 +317,7 @@ export const projects: Project[] = [
         "我把 12 个现货交易对的历史数据按时间分成训练、验证和留出样本。模拟盘遇到订单超时，先按原订单号核对结果，确认前暂停新单。",
     },
     evidenceReady: false,
-    year: "时间待补充",
+    year: "2026.08 – 2026.12",
     github: "https://github.com/PtPPPPP/OKX",
     demo: null,
     background:
@@ -425,7 +420,7 @@ export const projects: Project[] = [
     galleryCaptions: [
       "2026-12-19 · 站内番茄地演示。金额和农事记录均为示例数据，刷新后重置。",
     ],
-    year: "时间待补充",
+    year: "2026.05 – 2026.12",
     github: "https://github.com/PtPPPPP/yunxun",
     demo: "/demo/yunxun",
     background:
@@ -486,7 +481,7 @@ export const projects: Project[] = [
     status: "mvp",
     featured: false,
     evidenceReady: false,
-    year: "时间待补充",
+    year: "2026.07 – 2026.10",
     github: "https://github.com/PtPPPPP/AIoT-",
     demo: null,
     evidenceLinks: [
@@ -629,7 +624,7 @@ export const projects: Project[] = [
         href: "https://github.com/PtPPPPP/stdm/blob/e3305e6495c3e72044ce75512b364a0597253a44/README.md#-自动同步数据流程",
       },
     ],
-    year: "时间待补充",
+    year: "2026.05 – 2026.10",
     github: "https://github.com/PtPPPPP/stdm",
     demo: getStdmUrl(),
     background:
@@ -687,7 +682,7 @@ export const projects: Project[] = [
     status: "mvp",
     featured: false,
     evidenceReady: false,
-    year: "时间待补充",
+    year: "2026.08 – 2026.10",
     github: "https://github.com/PtPPPPP/finding_jobs",
     demo: "/finding-jobs/",
     evidenceLinks: [
@@ -728,6 +723,80 @@ export const projects: Project[] = [
     limitations: [
       "这份静态导航用于比较岗位方向，信息由公开资料整理。具体职位、地点和招聘批次以公司官方页面为准。",
       "投递在公司官方渠道完成，本站不接收简历或代为投递。",
+    ],
+  },
+  {
+    slug: "zfc-prism",
+    title: "zfc-prism",
+    subtitle: "面向 Nikon Z fc（C 1.81 / EXPEED 6）的全源码固件研究与离线验证工程",
+    description:
+      "面向 Nikon Z fc 的全源码固件研究、SD 卡动态加载底座（WLCP v2）与无真机离线验证工具链，包含容器编解码、汇编门禁与 Unicorn 指令级仿真。",
+    category: "固件与系统工程",
+    tags: ["固件研究", "ARM Thumb-2", "离线验证"],
+    technologies: ["Python", "Keystone", "Capstone", "Unicorn", "Pytest"],
+    status: "in-progress",
+    featured: false,
+    evidenceReady: false,
+    year: "2026.12",
+    github: "https://github.com/PtPPPPP/zfc-prism",
+    demo: null,
+    evidenceLinks: [
+      {
+        title: "开发路线图与三层验证闭环",
+        description:
+          "记录 Phase 0 底座、无真机三层验证（静态门禁、Unicorn 仿真、QEMU 回归）与 WLCP v2 动态加载架构规划。",
+        href: "https://github.com/PtPPPPP/zfc-prism/blob/main/docs/ROADMAP.md",
+      },
+      {
+        title: "Z fc C 1.81 符号与地址表",
+        description:
+          "固化在官方 C 1.81 底包上只读实证的 34 项常驻加载器与固件版本页原生符号，并纳入自动化回归断言。",
+        href: "https://github.com/PtPPPPP/zfc-prism/blob/main/docs/ZFC-C181-ADDRESS-MAP.md",
+      },
+    ],
+    background:
+      "面向 Nikon Z fc（固件 C 1.81 / EXPEED 6）的全源码固件研究与扩展工程。仓库不包含任何原厂固件字节，所有注入代码均由可读源码实时构建，并采用常驻加载器加 SD 卡动态补丁的拔卡回退架构。",
+    problem:
+      "在不接触黑盒二进制、不向实体机身刷入未验证镜像的前提下，如何完成固件符号侦察、补丁构建门禁和无真机指令级验证？",
+    features: [
+      "纯 Python 标准库 Nikon legacy 容器编解码与零样本恢复校验",
+      "补丁门禁：输入 SHA-256、CRC-16 残差、区间零重叠与输出哈希校验",
+      "Keystone 汇编与 Capstone 反汇编回读门禁，拦截 Thumb/ARM 误用与短跳转溢出",
+      "WLCP v2 SD 卡补丁容器打包、解包与双基址 ABS32/MOVT 重定位",
+      "Unicorn ARM Thumb-2 CPU 指令级仿真（校验栈平衡与寄存器守恒）",
+      "面向 C 1.81 官方固件的只读静态侦察与符号回归断言",
+    ],
+    architecture: [
+      "容器与补丁层（container / patch / plan）：管理固件解包、安全门禁与哈希校验",
+      "汇编与加载器层（assembly / wlcp / loader）：由源码编译 Thumb-2 原语并打包 SD 卡动态补丁",
+      "静态侦察层（recon）：在本地官方底包上只读定位符号与硬件差异（如双源 IMU 批次判断）",
+      "无真机验证层（verify）：通过静态门禁、Unicorn 仿真及后续 QEMU 回归构成三层防线",
+    ],
+    responsibilities: [
+      "独立设计与实现全源码容器编解码、补丁门禁与 WLCP v2 动态重定位工具链",
+      "完成 Nikon Z fc C 1.81 只读静默侦察，实证 34 项常驻加载器与固件版本页原生符号",
+      "搭建 Keystone/Capstone 汇编反汇编门禁与 Unicorn ARM Thumb-2 指令级仿真测试",
+    ],
+    highlights: [
+      "零黑盒 hex、零原厂固件字节入库，所有指令均由可读源码实时生成并反汇编复核",
+      "先安全网后改写：在 QEMU 验证与只读恢复通道证实前，门禁强制阻断刷机产物",
+      "常驻加载器 + SD 卡动态加载（ZFC/WL.PATCH）设计，拔卡重启即可恢复原厂状态",
+    ],
+    challenges: [
+      {
+        problem: "缺少实体安全调试环境，任何汇编偏移错误或盲目刷写都会带来机身变砖风险。",
+        solution:
+          "用静态门禁 + Unicorn ARM Thumb-2 指令级仿真隔离验证加载器原语与寄存器守恒，并锁定 qemu_verified 门禁标志，在完成 QEMU 菜单回归前禁止产出可刷镜像。",
+      },
+    ],
+    limitations: [
+      "当前处于 Phase 0 底座与只读侦察阶段，尚未完成 zfc-qemu 移植与真机刷写验证",
+      "仓库不分发官方固件文件，只读侦察需用户自备官方 Z_fc_0181.bin 底包",
+      "硬件能力扩展（如 Gyroflow IMU 嵌入）需先通过只读诊断确认具体机身的传感器批次",
+    ],
+    nextSteps: [
+      "移植 z30-qemu 到 zfc-qemu，跑通多语言固件版本页自动化回归",
+      "补齐常驻加载器完整加载流与只读 NOR 引导区转储安全网",
     ],
   },
 ];

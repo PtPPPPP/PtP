@@ -128,3 +128,5 @@ export function getActivePrizePool(prizes, pacingContext = {}) {
 ## 小结
 
 这个项目里最有用的一个判断是：**不要让展示层承担业务事实**。一旦“结果是否存在”和“动画是否播完”解耦，刷新、关闭、连点这些现场问题就从“可能发生的事故”变成了“可以写成测试用例的已知场景”。
+
+> 查看完整项目档案、架构与在线演示入口：[SIGNAL-HUNT 项目详情](/projects/signal-hunt)

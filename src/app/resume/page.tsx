@@ -13,20 +13,22 @@ import { createPageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = createPageMetadata({
   title: "简历概览",
   description:
-    "黄柏霖，预计 2027 年毕业，求职方向为测试开发与产品经理。教育背景、项目贡献与联系方式。",
+    "黄柏霖，预计 2027 年毕业。教育背景、项目贡献、技能与联系方式。",
   pathname: "/resume",
 });
 
 export default function ResumePage() {
+  const resumeSubtitle = [profile.headline, profile.jobSearch]
+    .filter(Boolean)
+    .join(" · ");
+
   return (
     <Container className="page-shell resume-page">
       <header className="resume-header">
         <h1>
           {profile.name} <span>{profile.englishName}</span>
         </h1>
-        <p>
-          {profile.headline} · {profile.jobSearch}
-        </p>
+        {resumeSubtitle ? <p>{resumeSubtitle}</p> : null}
         <div className="resume-contacts">
           {contactLinks
             .filter((contact) => contact.href)
@@ -66,7 +68,13 @@ export default function ResumePage() {
                   <Link href={`/projects/${project.slug}`}>{project.title}</Link>
                 </h3>
                 <span className="resume-project__meta">
-                  {project.category} · {getProjectStatusLabel(project.status)}
+                  {[
+                    project.category,
+                    getProjectStatusLabel(project.status),
+                    !isPendingValue(project.year) ? project.year : null,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
                 </span>
               </div>
               <p>{project.description}</p>

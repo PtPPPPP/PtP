@@ -7,14 +7,18 @@ export function HomeIntro() {
   return (
     <header className="home-intro">
       <div className="home-intro__summary">
-        <p className="home-intro__availability">{profile.jobSearch}</p>
+        {profile.jobSearch ? (
+          <p className="home-intro__availability">{profile.jobSearch}</p>
+        ) : null}
         <div className="home-intro__identity">
           <h1>{profile.name}</h1>
           <p className="home-intro__name" lang="en">
             {profile.englishName}
           </p>
         </div>
-        <p className="home-intro__goal">{profile.headline}</p>
+        {profile.headline ? (
+          <p className="home-intro__goal">{profile.headline}</p>
+        ) : null}
         <p className="home-intro__role">{profile.role}</p>
         <div className="section-action">
           <Link className="button button--primary" href="#selected-work">

@@ -38,10 +38,12 @@ export default function AboutPage() {
         englishTitle="About"
         description={`${profile.role}，${profile.graduation}。${profile.introduction}`}
       />
-      <section className="about-statement">
-        <h2>求职方向</h2>
-        <p>{profile.goal}</p>
-      </section>
+      {profile.goal ? (
+        <section className="about-statement">
+          <h2>求职方向</h2>
+          <p>{profile.goal}</p>
+        </section>
+      ) : null}
       <section className="about-section">
         <h2 className="about-section__label">项目与学习方法</h2>
         <div className="principle-list">

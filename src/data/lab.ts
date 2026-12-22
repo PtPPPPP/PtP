@@ -7,6 +7,7 @@ export type LabProject = {
   description: string;
   technologies: string[];
   href: string;
+  detailHref?: string;
 };
 
 export const labProjects: LabProject[] = [
@@ -36,6 +37,7 @@ export const labProjects: LabProject[] = [
       "聚合运动员档案、项目科普与比赛记录的田径图鉴，每条成绩都附原始来源链接与人工核验状态。",
     technologies: ["React", "TypeScript", "Vite", "Tailwind CSS"],
     href: getStdmUrl(),
+    detailHref: "/projects/stdm",
   },
   {
     slug: "trek",

@@ -13,6 +13,7 @@ export type ProjectCategory =
   | "AIoT 与自动化"
   | "Web 与产品开发"
   | "量化与系统工程"
+  | "固件与系统工程"
   | "交互与视觉设计";
 
 export interface ProjectFeature {

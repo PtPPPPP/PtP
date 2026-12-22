@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { LabProject } from "@/data/lab";
 
 export function LabCard({
@@ -31,16 +32,23 @@ export function LabCard({
               <li key={technology}>{technology}</li>
             ))}
           </ul>
-          <a
-            className="text-link"
-            href={project.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`打开项目：${project.title}（新标签页）`}
-          >
-            打开项目
-            <span aria-hidden="true">↗</span>
-          </a>
+          <div className="lab-card__actions">
+            {project.detailHref ? (
+              <Link className="text-link" href={project.detailHref}>
+                查看详情 <span aria-hidden="true">→</span>
+              </Link>
+            ) : null}
+            <a
+              className="text-link"
+              href={project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`打开项目：${project.title}（新标签页）`}
+            >
+              打开项目
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
       </div>
     </article>

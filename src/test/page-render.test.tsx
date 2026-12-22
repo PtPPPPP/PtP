@@ -82,7 +82,10 @@ describe("关键页面渲染", () => {
       screen.getByText("北京信息科技大学自动化专业学生"),
     ).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "联系我" })).toBeInTheDocument();
-    expect(screen.getByText("测试开发 / 产品经理")).toBeInTheDocument();
+    expect(screen.queryByText("测试开发 / 产品经理")).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("region", { name: "求职方向" }),
+    ).not.toBeInTheDocument();
     expect(screen.getByText("2027 届 · 全职求职")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "简历概览" })).toHaveAttribute(
       "href",
@@ -94,7 +97,7 @@ describe("关键页面渲染", () => {
         .getAllByRole("heading", { level: 3 })
         .map((heading) => heading.textContent),
     ).toEqual([
-      "SIGNAL-HUNT 线下活动抽奖系统",
+      "SIGNAL-HUNT 线下活动抽奖系统→",
       "OKX 量化研究与回测系统→",
       "Diamond Track Atlas→",
       "SNN 交互式 AI 学习平台→",
@@ -108,13 +111,16 @@ describe("关键页面渲染", () => {
       "/images/projects/signal-hunt.jpg",
     );
     expect(
+      lead.getByRole("link", { name: "查看项目详情" }),
+    ).toHaveAttribute("href", "/projects/signal-hunt");
+    expect(
       lead.getByRole("link", { name: "看抽奖中断后如何恢复" }),
     ).toHaveAttribute("href", "/blog/signal-hunt-commit-before-animation");
     expect(lead.getByRole("link", { name: "打开展示屏" })).toHaveAttribute(
       "href",
       "https://lottery.berl1n.xyz/display",
     );
-    expect(lead.getAllByRole("link")).toHaveLength(2);
+    expect(lead.getAllByRole("link")).toHaveLength(4);
     expect(
       featured.getByText(/我负责网页搭建.*导航.*响应式/),
     ).toBeInTheDocument();
@@ -127,24 +133,48 @@ describe("关键页面渲染", () => {
     expect(
       screen.queryByRole("link", { name: /全部记录/ }),
     ).not.toBeInTheDocument();
-    for (const slug of ["snn-community-website", "okx", "stdm"]) {
+    for (const slug of [
+      "snn-community-website",
+      "signal-hunt",
+      "okx",
+      "stdm",
+    ]) {
       expect(
         featured
           .getAllByRole("link")
           .some((link) => link.getAttribute("href") === `/projects/${slug}`),
       ).toBe(true);
     }
+    const spotlight = within(screen.getByRole("region", { name: "近期项目" }));
+    expect(
+      spotlight.getByRole("heading", { level: 3, name: /zfc-prism/ }),
+    ).toBeInTheDocument();
+    expect(spotlight.getByText("2026.12")).toBeInTheDocument();
+    expect(
+      spotlight.getByRole("link", { name: "查看项目详情" }),
+    ).toHaveAttribute("href", "/projects/zfc-prism");
+    expect(spotlight.getByRole("link", { name: "查看源码" })).toHaveAttribute(
+      "href",
+      "https://github.com/PtPPPPP/zfc-prism",
+    );
   });
 
-  it("共享导航渲染 Logo、链接与移动端开关", () => {
+  it("共享导航渲染 Logo、精简后的核心链接与移动端开关", () => {
     render(<SiteNav />);
 
+    const mainNav = within(screen.getByRole("navigation", { name: "主导航" }));
     expect(
-      screen.getByRole("link", { name: "Huang Bolin" }),
+      mainNav.getByRole("link", { name: "Huang Bolin" }),
     ).toBeInTheDocument();
+    for (const label of ["作品", "实验室", "文章", "关于", "联系我"]) {
+      expect(mainNav.getByRole("link", { name: label })).toBeInTheDocument();
+    }
     expect(
-      screen.getAllByRole("link", { name: "联系我" }).length,
-    ).toBeGreaterThanOrEqual(1);
+      mainNav.queryByRole("link", { name: "首页" }),
+    ).not.toBeInTheDocument();
+    expect(
+      mainNav.queryByRole("link", { name: "经历" }),
+    ).not.toBeInTheDocument();
     const menuButton = screen.getByRole("button", { name: "打开导航菜单" });
     const mobileMenu = screen.getByTestId("mobile-menu");
 
@@ -194,9 +224,10 @@ describe("关键页面渲染", () => {
     ).toHaveLength(labProjects.length * 2);
   });
 
-  it("经历页展示已确认教育信息与四个精选项目，不公开未知项目日期", () => {
+  it("经历页展示已确认教育信息与四个精选项目时间线", () => {
     render(<ExperiencePage />);
     expect(screen.getByText("预计 2027 年毕业")).toBeInTheDocument();
+    expect(screen.getByText("2026.08 – 2026.12")).toBeInTheDocument();
     expect(
       screen.getAllByRole("link", { name: /查看项目与验证材料/ }),
     ).toHaveLength(4);
@@ -219,6 +250,7 @@ describe("关键页面渲染", () => {
 
   it("简历页展示完整个人贡献（含测试开发与工作边界）及技术栈", () => {
     render(<ResumePage />);
+    expect(screen.getByText("2027 届 · 全职求职")).toBeInTheDocument();
     expect(
       screen.getByText(/负责自动化测试、类型与静态检查/),
     ).toBeInTheDocument();

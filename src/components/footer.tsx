@@ -12,11 +12,13 @@ export function Footer() {
             © {new Date().getFullYear()} {profile.name}
           </p>
           <nav aria-label="页脚导航">
-            {navigation.slice(1).map((item) => (
+            {navigation.map((item) => (
               <Link href={item.href} key={item.href}>
                 {item.label}
               </Link>
             ))}
+            <Link href="/experience">经历</Link>
+            <Link href="/resume">简历</Link>
           </nav>
         </div>
       </Container>

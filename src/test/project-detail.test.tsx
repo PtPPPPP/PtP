@@ -124,4 +124,32 @@ describe("求职项目详情", () => {
       screen.getByRole("img", { name: /火箭回收挑战/ }),
     ).toBeInTheDocument();
   });
+
+  it("zfc-prism 展示时间线、源码入口与路线图/符号表验证材料", async () => {
+    render(
+      await ProjectDetailPage({
+        params: Promise.resolve({ slug: "zfc-prism" }),
+      }),
+    );
+    expect(
+      screen.getByRole("heading", { level: 1, name: "zfc-prism" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("2026.12")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /查看源码/ })).toHaveAttribute(
+      "href",
+      "https://github.com/PtPPPPP/zfc-prism",
+    );
+    expect(
+      screen.getByRole("link", { name: /开发路线图与三层验证闭环/ }),
+    ).toHaveAttribute(
+      "href",
+      "https://github.com/PtPPPPP/zfc-prism/blob/main/docs/ROADMAP.md",
+    );
+    expect(
+      screen.getByRole("link", { name: /Z fc C 1.81 符号与地址表/ }),
+    ).toHaveAttribute(
+      "href",
+      "https://github.com/PtPPPPP/zfc-prism/blob/main/docs/ZFC-C181-ADDRESS-MAP.md",
+    );
+  });
 });

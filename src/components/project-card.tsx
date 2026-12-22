@@ -22,10 +22,18 @@ export function ProjectCard({
       <article className="project-card project-card--lead">
         <div>
           <h3>
-            {project.title} <span>{subtitle}</span>
+            <Link href={`/projects/${project.slug}`}>
+              {project.title} <span>{subtitle}</span>
+              <span className="project-card__arrow" aria-hidden="true">
+                →
+              </span>
+            </Link>
           </h3>
           <p className="project-card__description">{feature.summary}</p>
           <div className="project-card__actions">
+            <Link className="text-link" href={`/projects/${project.slug}`}>
+              查看项目详情 <ArrowRight size={16} aria-hidden="true" />
+            </Link>
             <Link
               className="text-link project-card__review"
               href={article.href}
@@ -99,42 +107,43 @@ export function ProjectCard({
             ))}
           </div>
         ) : null}
-        {!feature && (project.demo || project.github) ? (
-          <div className="project-card__actions">
-            {project.demo ? (
-              isInternalHref(project.demo) ? (
-                isStandaloneSubsiteHref(project.demo) ? (
-                  <a className="text-link" href={project.demo}>
-                    在线体验 <span aria-hidden="true">→</span>
-                  </a>
-                ) : (
-                  <Link className="text-link" href={project.demo}>
-                    在线体验 <span aria-hidden="true">→</span>
-                  </Link>
-                )
-              ) : (
-                <a
-                  className="text-link"
-                  href={project.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  在线体验 <span aria-hidden="true">↗</span>
+        <div className="project-card__actions">
+          <Link className="text-link" href={`/projects/${project.slug}`}>
+            查看详情 <span aria-hidden="true">→</span>
+          </Link>
+          {!feature && project.demo ? (
+            isInternalHref(project.demo) ? (
+              isStandaloneSubsiteHref(project.demo) ? (
+                <a className="text-link" href={project.demo}>
+                  在线体验 <span aria-hidden="true">→</span>
                 </a>
+              ) : (
+                <Link className="text-link" href={project.demo}>
+                  在线体验 <span aria-hidden="true">→</span>
+                </Link>
               )
-            ) : null}
-            {project.github ? (
+            ) : (
               <a
                 className="text-link"
-                href={project.github}
+                href={project.demo}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                查看源码 <span aria-hidden="true">↗</span>
+                在线体验 <span aria-hidden="true">↗</span>
               </a>
-            ) : null}
-          </div>
-        ) : null}
+            )
+          ) : null}
+          {!feature && project.github ? (
+            <a
+              className="text-link"
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              查看源码 <span aria-hidden="true">↗</span>
+            </a>
+          ) : null}
+        </div>
       </div>
     </article>
   );
