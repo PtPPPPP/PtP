@@ -35,7 +35,7 @@ describe("项目筛选", () => {
       }),
     ).toBeInTheDocument();
     expect(
-      screen.queryByRole("heading", { name: "Finding Job" }),
+      screen.queryByRole("heading", { name: "Finding Jobs" }),
     ).not.toBeInTheDocument();
     expect(new URLSearchParams(window.location.search).get("category")).toBe(
       "AIoT 与自动化",

@@ -1,4 +1,4 @@
-import { getStdmUrl } from "@/lib/site";
+import { getStdmUrl, getTrekUrl } from "@/lib/site";
 
 export type LabProject = {
   slug: string;
@@ -36,5 +36,14 @@ export const labProjects: LabProject[] = [
       "聚合运动员档案、项目科普与比赛记录的田径图鉴，每条成绩都附原始来源链接与人工核验状态。",
     technologies: ["React", "TypeScript", "Vite", "Tailwind CSS"],
     href: getStdmUrl(),
+  },
+  {
+    slug: "trek",
+    title: "TREK 旅行规划",
+    kind: "自托管应用",
+    description:
+      "基于开源项目 TREK 自托管部署的旅行协作应用，支持多人实时规划行程、地图路线、费用分摊与移动端 App 连接。",
+    technologies: ["React", "NestJS", "SQLite", "WebSocket"],
+    href: getTrekUrl(),
   },
 ];

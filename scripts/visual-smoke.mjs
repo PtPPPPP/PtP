@@ -30,6 +30,8 @@ const routes = [
   "/projects",
   "/lab",
   "/projects/aiot-greenhouse",
+  "/projects/yunxun",
+  "/demo/yunxun",
   "/experience",
   "/blog",
   "/blog/from-idea-to-mvp",
@@ -43,6 +45,7 @@ const visualRoutes = [
   { name: "projects", route: "/projects" },
   { name: "lab", route: "/lab" },
   { name: "project-detail", route: "/projects/aiot-greenhouse" },
+  { name: "yunxun", route: "/demo/yunxun" },
   { name: "experience", route: "/experience" },
   { name: "blog", route: "/blog" },
   { name: "blog-detail", route: "/blog/from-idea-to-mvp" },
@@ -71,6 +74,37 @@ async function waitForStableVisualState(page) {
     document.documentElement.style.scrollBehavior = "auto";
     window.scrollTo(0, 0);
   });
+}
+
+async function checkYunxunDemo(page) {
+  await page.goto(`${baseUrl}/projects/yunxun`);
+  await page.getByRole("link", { name: /在线演示/ }).click();
+  await page.waitForURL("**/demo/yunxun");
+  const click = (name) =>
+    page.getByRole("button", { name, exact: true }).click();
+  const checkAmounts = async (expected) => {
+    const actual = await page.locator("main dd").allTextContents();
+    if (actual.join() !== expected) {
+      throw new Error(`云寻收支汇总不符，预期 ${expected}，实际 ${actual}`);
+    }
+  };
+
+  await page.getByRole("checkbox", { name: "复查墒情" }).check();
+  await click("记入台账");
+  await page.getByLabel("费用（元）").fill("0");
+  await click("保存记录");
+  await page.getByText("已入账").waitFor();
+  await checkAmounts("¥600,¥200,¥400,¥200");
+
+  await click("记一笔");
+  await page.getByLabel("产量（kg）").fill("10.5");
+  await page.getByLabel("单价（元/kg）").fill("2.4");
+  await page.getByLabel("费用（元）").fill("5");
+  await click("保存记录");
+  await checkAmounts("¥625.2,¥205,¥420.2,¥210.1");
+  await click("重置演示");
+  await checkAmounts("¥600,¥200,¥400,¥200");
+  await page.getByText("已完成 0 / 2").waitFor();
 }
 
 async function checkRecoveryArticle(page, width) {
@@ -195,6 +229,7 @@ try {
   for (const width of [375, 390]) {
     await checkRecoveryArticle(page, width);
   }
+  await checkYunxunDemo(page);
 
   for (const route of routes) {
     const response = await page.goto(`${baseUrl}${route}`, {

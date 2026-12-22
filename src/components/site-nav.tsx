@@ -166,7 +166,7 @@ export function SiteNav() {
         aria-hidden={!mobileMenuOpen}
         inert={!mobileMenuOpen}
       >
-        <Container className="flex h-full flex-col justify-center">
+        <Container className="flex min-h-full flex-col justify-center">
           {navigation
             .filter((item) => item.href !== "/contact")
             .map((item) => (

@@ -10,6 +10,13 @@ function projectBySlug(slug: string) {
 }
 
 describe("项目体验链接", () => {
+  it("云寻从作品列表进入站内演示", () => {
+    render(<ProjectCard project={projectBySlug("yunxun")} />);
+    const demo = screen.getByRole("link", { name: /在线体验/ });
+    expect(demo).toHaveAttribute("href", "/demo/yunxun");
+    expect(demo).not.toHaveAttribute("target");
+  });
+
   it("站内独立子站 Demo 在当前标签页使用原生路径打开", () => {
     render(<ProjectCard project={projectBySlug("finding-job")} />);
 

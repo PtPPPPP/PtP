@@ -6,6 +6,7 @@ import ProjectsPage from "@/app/projects/page";
 import ExperiencePage from "@/app/experience/page";
 import ResumePage from "@/app/resume/page";
 import { SiteNav } from "@/components/site-nav";
+import { TableOfContents } from "@/components/table-of-contents";
 import { labProjects } from "@/data/lab";
 import { projects } from "@/data/projects";
 
@@ -24,6 +25,24 @@ beforeEach(() => {
 });
 
 describe("关键页面渲染", () => {
+  it("目录在窄屏默认折叠，可手动展开，切换到宽屏后自动展开", () => {
+    const compact = Object.assign(new EventTarget(), { matches: true });
+    vi.stubGlobal("matchMedia", () => compact);
+    render(
+      <TableOfContents headings={[{ id: "intro", text: "介绍", level: 2 }]} />,
+    );
+    const summary = screen.getByText("本页目录");
+    const link = screen.getByText("介绍");
+    expect(link).not.toBeVisible();
+    fireEvent.click(summary);
+    expect(link).toBeVisible();
+    expect(link).toHaveAttribute("href", "#intro");
+    fireEvent.click(summary);
+    compact.matches = false;
+    compact.dispatchEvent(new Event("change"));
+    expect(link).toBeVisible();
+  });
+
   it("移动菜单进入桌面断点后关闭、恢复滚动和可见焦点", () => {
     const { unmount } = render(<SiteNav />);
     document.body.style.overflow = "auto";
@@ -78,9 +97,16 @@ describe("关键页面渲染", () => {
       "SIGNAL-HUNT 线下活动抽奖系统",
       "OKX 量化研究与回测系统→",
       "Diamond Track Atlas→",
-      "SNN AI 工作台与交互实验室→",
+      "SNN 交互式 AI 学习平台→",
     ]);
     const lead = within(featured.getAllByRole("article")[0]);
+    const preview = lead.getByRole<HTMLImageElement>("img", {
+      name: /公开管理端截图/,
+    });
+    const source = new URL(preview.src);
+    expect(source.searchParams.get("url") ?? source.pathname).toBe(
+      "/images/projects/signal-hunt.jpg",
+    );
     expect(
       lead.getByRole("link", { name: "看抽奖中断后如何恢复" }),
     ).toHaveAttribute("href", "/blog/signal-hunt-commit-before-animation");
@@ -203,7 +229,7 @@ describe("关键页面渲染", () => {
         .getAllByRole("heading", { level: 3 })
         .map((heading) => heading.textContent),
     ).toEqual([
-      "SNN AI 工作台与交互实验室",
+      "SNN 交互式 AI 学习平台",
       "SIGNAL-HUNT",
       "OKX 量化研究与回测系统",
       "Diamond Track Atlas",

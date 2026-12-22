@@ -67,7 +67,7 @@ export type ProjectListItem = Pick<
   | "demo"
   | "github"
 > &
-  Partial<Pick<Project, "featured">>;
+  Partial<Pick<Project, "featured" | "gallery" | "galleryCaptions">>;
 
 export interface BlogFrontmatter {
   title: string;

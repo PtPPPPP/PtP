@@ -130,3 +130,36 @@ export function getStdmUrl(): string {
 
   return baseUrl.origin;
 }
+
+// TREK（自托管旅行协作应用）入口。NEXT_PUBLIC_TREK_URL 可覆盖站点根地址。
+// 与 SIGNAL HUNT、STDM 相同：正式域名写进代码兜底，环境变量仅用于开发环境覆盖；
+// 生产构建仍拒绝本机地址。
+const TREK_FALLBACK_ORIGIN = "https://trek.berl1n.xyz";
+
+export function getTrekUrl(): string {
+  const configuredUrl = process.env.NEXT_PUBLIC_TREK_URL?.trim();
+
+  if (!configuredUrl) {
+    return TREK_FALLBACK_ORIGIN;
+  }
+
+  let baseUrl: URL;
+  try {
+    baseUrl = new URL(configuredUrl);
+  } catch {
+    throw new Error(
+      `NEXT_PUBLIC_TREK_URL 必须是完整 URL，当前值为：${configuredUrl}`,
+    );
+  }
+
+  if (
+    process.env.NODE_ENV === "production" &&
+    localSignalHuntHosts.has(baseUrl.hostname)
+  ) {
+    throw new Error(
+      `NEXT_PUBLIC_TREK_URL 在生产构建中不能使用本机地址：${baseUrl.origin}，请配置正式域名。`,
+    );
+  }
+
+  return baseUrl.origin;
+}

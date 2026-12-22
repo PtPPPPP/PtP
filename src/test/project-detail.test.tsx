@@ -9,6 +9,40 @@ vi.mock("next/navigation", () => ({
 }));
 
 describe("求职项目详情", () => {
+  it("Focussend 提供源码和本地验证材料，标明替换与发送边界", async () => {
+    render(
+      await ProjectDetailPage({
+        params: Promise.resolve({ slug: "focussend-assistant" }),
+      }),
+    );
+    expect(screen.getByRole("link", { name: /查看源码/ })).toHaveAttribute(
+      "href",
+      "https://github.com/PtPPPPP/focussend-assistant",
+    );
+    expect(
+      screen.getByRole("link", { name: /多编辑器放置测试/ }),
+    ).toHaveAttribute(
+      "href",
+      expect.stringMatching(/focussendInteractiveWorkflow\.test\.ts$/),
+    );
+    expect(
+      screen.queryByRole("link", { name: /在线演示/ }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByText(/替换目标文字区的全部内容/)).toBeInTheDocument();
+    expect(screen.getByText(/不会自动保存草稿或发送邮件/)).toBeInTheDocument();
+  });
+
+  it("云寻详情链接到番茄地演示，并说明数据边界", async () => {
+    render(
+      await ProjectDetailPage({ params: Promise.resolve({ slug: "yunxun" }) }),
+    );
+    expect(screen.getByRole("link", { name: /在线演示/ })).toHaveAttribute(
+      "href",
+      "/demo/yunxun",
+    );
+    expect(screen.getByText(/刷新后恢复初始数据/)).toBeInTheDocument();
+  });
+
   it("贡献和验证材料先于技术细节，并保留模拟盘边界", async () => {
     render(
       await ProjectDetailPage({ params: Promise.resolve({ slug: "okx" }) }),
@@ -37,14 +71,22 @@ describe("求职项目详情", () => {
       "href",
       "https://github.com/PtPPPPP/OKX/blob/main/docs/order-state-machine.md",
     );
-    expect(screen.getByText(/不支持实盘交易/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/默认关闭的实盘执行模块.*不提供交易入口/),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /因子研究与时序测试/ }),
+    ).toHaveAttribute(
+      "href",
+      "https://github.com/PtPPPPP/OKX/blob/main/tests/test_mine_spot_factors.py",
+    );
     expect(screen.queryByText(/个人工作边界待补充/)).not.toBeInTheDocument();
     expect(
       screen.getByRole("navigation", { name: "上一个与下一个项目" }),
     ).toBeInTheDocument();
   });
 
-  it("Finding Job 展示可查的产品选择与投递边界，省略空章节和维护提示", async () => {
+  it("Finding Jobs 展示可查的产品选择与投递边界，省略空章节和维护提示", async () => {
     render(
       await ProjectDetailPage({
         params: Promise.resolve({ slug: "finding-job" }),
@@ -64,7 +106,7 @@ describe("求职项目详情", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("SNN 直接进入 AI 页面，明确网页贡献和截图实际状态", async () => {
+  it("SNN 从学习中心进入，明确网页贡献并展示课程和实验截图", async () => {
     render(
       await ProjectDetailPage({
         params: Promise.resolve({ slug: "snn-community-website" }),
@@ -72,11 +114,14 @@ describe("求职项目详情", () => {
     );
     expect(screen.getByRole("link", { name: /在线演示/ })).toHaveAttribute(
       "href",
-      "https://snnai.cn/ai",
+      "https://snnai.cn/learn",
     );
     expect(screen.getByText(/个人贡献范围为网页搭建/)).toBeInTheDocument();
     expect(
-      screen.getByRole("img", { name: /模型服务未连接/ }),
+      screen.getByRole("img", { name: /神经网络笔记第一课/ }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", { name: /火箭回收挑战/ }),
     ).toBeInTheDocument();
   });
 });

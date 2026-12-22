@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { Search } from "lucide-react";
 
 type FilterControlsProps<TCategory extends string> = {
   searchLabel: string;
@@ -30,7 +31,8 @@ export function FilterControls<TCategory extends string>({
   return (
     <div className={className}>
       <label className="search-field">
-        <span>{searchLabel}</span>
+        <span className="sr-only">{searchLabel}</span>
+        <Search size={18} aria-hidden="true" />
         <input
           type="search"
           value={query}
@@ -38,7 +40,11 @@ export function FilterControls<TCategory extends string>({
           placeholder={placeholder}
         />
       </label>
-      <div className="category-filter" aria-label={categoriesAriaLabel}>
+      <div
+        className="category-filter"
+        role="group"
+        aria-label={categoriesAriaLabel}
+      >
         {categories.map((item) => (
           <button
             className={category === item ? "is-active" : ""}

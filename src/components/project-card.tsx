@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { getProjectStatusLabel } from "@/lib/project-status";
 import { isInternalHref, isStandaloneSubsiteHref } from "@/lib/link";
 import { isPendingValue } from "@/lib/pending";
@@ -18,25 +20,39 @@ export function ProjectCard({
     const { subtitle, article } = feature.lead;
     return (
       <article className="project-card project-card--lead">
-        <h3>
-          {project.title} <span>{subtitle}</span>
-        </h3>
-        <p className="project-card__description">{feature.summary}</p>
-        <div className="project-card__actions">
-          <Link className="text-link project-card__review" href={article.href}>
-            {article.title}
-          </Link>
-          {project.demo ? (
-            <a
-              className="text-link project-card__display"
-              href={project.demo}
-              target="_blank"
-              rel="noopener noreferrer"
+        <div>
+          <h3>
+            {project.title} <span>{subtitle}</span>
+          </h3>
+          <p className="project-card__description">{feature.summary}</p>
+          <div className="project-card__actions">
+            <Link
+              className="text-link project-card__review"
+              href={article.href}
             >
-              打开展示屏
-            </a>
-          ) : null}
+              {article.title} <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            {project.demo ? (
+              <a
+                className="text-link project-card__display"
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                打开展示屏 <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            ) : null}
+          </div>
         </div>
+        {project.gallery?.[0] && (
+          <Image
+            className="project-card__preview"
+            src={project.gallery[0]}
+            width={1440}
+            height={900}
+            alt={project.galleryCaptions?.[0] ?? `${project.title} 界面预览`}
+          />
+        )}
       </article>
     );
   }

@@ -31,16 +31,12 @@ export default function HomePage() {
       >
         <div className="home-work__heading">
           <SectionHeading id="work-heading" title="精选项目" />
+          <Link className="text-link" href="/projects">
+            查看全部 {projects.length} 个项目{" "}
+            <span aria-hidden="true">→</span>
+          </Link>
         </div>
-        <div className="home-work__content">
-          <ProjectGrid projects={featuredProjects} variant="featured" />
-          <div className="section-action">
-            <Link className="text-link" href="/projects">
-              查看全部 {projects.length} 个项目{" "}
-              <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-        </div>
+        <ProjectGrid projects={featuredProjects} variant="featured" />
       </section>
       <div className="home-support">
         <section className="home-direction" aria-labelledby="direction-heading">
