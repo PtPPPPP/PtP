@@ -51,7 +51,7 @@ export default function HomePage() {
               <div className="home-spotlight__header">
                 <h3>
                   <Link
-                    className="home-spotlight__primary-link"
+                    className="stretched-link"
                     href={`/projects/${spotlightProject.slug}`}
                   >
                     {spotlightProject.title}

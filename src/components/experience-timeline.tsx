@@ -14,11 +14,7 @@ export function ExperienceTimeline({
       {items.map((item) => (
         <li
           key={item.id}
-          className={
-            item.href
-              ? "timeline__item timeline__item--clickable"
-              : "timeline__item"
-          }
+          className={item.href ? "timeline__item--clickable" : undefined}
         >
           <div className="timeline__period">
             <span>{item.type}</span>
@@ -28,7 +24,7 @@ export function ExperienceTimeline({
             <p className="timeline__organization">{item.organization}</p>
             <h3>
               {item.href ? (
-                <Link className="timeline__primary-link" href={item.href}>
+                <Link className="stretched-link" href={item.href}>
                   {item.title}
                   <span className="project-card__arrow" aria-hidden="true">
                     →

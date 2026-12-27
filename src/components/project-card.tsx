@@ -1,6 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { MediaImage } from "@/components/media-image";
 import {
   getProjectStatusLabel,
   isAbnormalProjectStatus,
@@ -26,7 +26,7 @@ export function ProjectCard({
         <div>
           <h3>
             <Link
-              className="project-card__primary-link"
+              className="stretched-link"
               href={`/projects/${project.slug}`}
             >
               {project.title} <span>{subtitle}</span>
@@ -56,15 +56,12 @@ export function ProjectCard({
           </div>
         </div>
         {project.gallery?.[0] && (
-          <MediaImage
+          <Image
             className="project-card__preview"
             src={project.gallery[0]}
             width={1440}
             height={900}
-            aspectRatio="16 / 10"
-            sizes="(max-width: 768px) calc(100vw - 2.5rem), 420px"
             alt={project.galleryCaptions?.[0] ?? `${project.title} 界面预览`}
-            priority
           />
         )}
       </article>
@@ -87,10 +84,7 @@ export function ProjectCard({
       ) : null}
       <div className="project-card__body">
         <h3>
-          <Link
-            className="project-card__primary-link"
-            href={`/projects/${project.slug}`}
-          >
+          <Link className="stretched-link" href={`/projects/${project.slug}`}>
             {project.title}
             <span className="project-card__arrow" aria-hidden="true">
               →

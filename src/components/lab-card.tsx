@@ -17,7 +17,7 @@ export function LabCard({
         <div className="lab-card__heading">
           <h2>
             <a
-              className="lab-card__primary-link"
+              className="stretched-link"
               href={project.href}
               target="_blank"
               rel="noopener noreferrer"

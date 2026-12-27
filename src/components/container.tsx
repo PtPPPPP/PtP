@@ -1,16 +1,11 @@
-import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 export function Container({
   children,
   className = "",
-  ...props
 }: {
   children: ReactNode;
   className?: string;
-} & Omit<ComponentPropsWithoutRef<"div">, "children" | "className">) {
-  return (
-    <div className={`container ${className}`.trim()} {...props}>
-      {children}
-    </div>
-  );
+}) {
+  return <div className={`container ${className}`.trim()}>{children}</div>;
 }

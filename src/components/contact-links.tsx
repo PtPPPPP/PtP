@@ -14,20 +14,12 @@ export function ContactLinks() {
         const isExternal = item.href?.startsWith("http");
 
         return (
-          <div
-            className={
-              item.href
-                ? "contact-link contact-link--clickable"
-                : "contact-link"
-            }
-            key={item.label}
-          >
+          <div className="contact-link" key={item.label}>
             <div>
               <p>{item.label}</p>
               <div className="contact-link__value">
                 {item.href ? (
                   <a
-                    className="contact-link__primary"
                     href={item.href}
                     {...(isExternal
                       ? { target: "_blank", rel: "noopener noreferrer" }

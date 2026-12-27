@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BackLink } from "@/components/back-link";
 import { Button } from "@/components/button";
 import { Container } from "@/components/container";
 import { JsonLd } from "@/components/json-ld";
-import { MediaImage } from "@/components/media-image";
 import { getProjectBySlug, projects } from "@/data/projects";
 import { isInternalHref } from "@/lib/link";
 import {
@@ -146,10 +146,10 @@ export default async function ProjectDetailPage({
                     {evidenceLinks.map((evidence) => {
                       const external = !isInternalHref(evidence.href);
                       return (
-                        <div className="evidence-link" key={evidence.href}>
+                        <div key={evidence.href}>
                           <h3>
                             <Link
-                              className="text-link evidence-link__primary"
+                              className="text-link"
                               href={evidence.href}
                               target={external ? "_blank" : undefined}
                               rel={external ? "noopener noreferrer" : undefined}
@@ -168,7 +168,7 @@ export default async function ProjectDetailPage({
                   <div className="case-gallery">
                     {evidenceImages.map((image, index) => (
                       <figure key={image}>
-                        <MediaImage
+                        <Image
                           src={image}
                           alt={
                             project.galleryCaptions?.[index] ??
@@ -176,7 +176,6 @@ export default async function ProjectDetailPage({
                           }
                           width={1440}
                           height={900}
-                          aspectRatio="16 / 10"
                           sizes="(max-width: 768px) calc(100vw - 2rem), 680px"
                         />
                         <figcaption>
