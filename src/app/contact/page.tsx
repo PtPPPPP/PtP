@@ -14,7 +14,7 @@ export default function ContactPage() {
   return (
     <Container className="page-shell contact-page">
       <PageIntro
-        title="联系我"
+        title="联系方式"
         englishTitle="Contact"
         description="预计 2027 年毕业。欢迎通过邮件联系，交流项目细节与合作机会。"
       />

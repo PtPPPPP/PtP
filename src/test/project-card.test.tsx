@@ -36,7 +36,7 @@ describe("项目体验链接", () => {
   it("没有在线 Demo 的 OKX 仍提供直接源码入口", () => {
     render(<ProjectCard project={projectBySlug("okx")} />);
     expect(
-      screen.getByRole("link", { name: /查看详情/ }),
+      screen.getByRole("link", { name: /OKX 量化研究与回测系统/ }),
     ).toHaveAttribute("href", "/projects/okx");
     expect(
       screen.queryByRole("link", { name: /在线体验/ }),

@@ -1,7 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { getProjectStatusLabel } from "@/lib/project-status";
+import { MediaImage } from "@/components/media-image";
+import {
+  getProjectStatusLabel,
+  isAbnormalProjectStatus,
+} from "@/lib/project-status";
 import { isInternalHref, isStandaloneSubsiteHref } from "@/lib/link";
 import { isPendingValue } from "@/lib/pending";
 import type { ProjectListItem } from "@/types/content";
@@ -22,7 +25,10 @@ export function ProjectCard({
       <article className="project-card project-card--lead">
         <div>
           <h3>
-            <Link href={`/projects/${project.slug}`}>
+            <Link
+              className="project-card__primary-link"
+              href={`/projects/${project.slug}`}
+            >
               {project.title} <span>{subtitle}</span>
               <span className="project-card__arrow" aria-hidden="true">
                 →
@@ -31,9 +37,6 @@ export function ProjectCard({
           </h3>
           <p className="project-card__description">{feature.summary}</p>
           <div className="project-card__actions">
-            <Link className="text-link" href={`/projects/${project.slug}`}>
-              查看项目详情 <ArrowRight size={16} aria-hidden="true" />
-            </Link>
             <Link
               className="text-link project-card__review"
               href={article.href}
@@ -53,12 +56,15 @@ export function ProjectCard({
           </div>
         </div>
         {project.gallery?.[0] && (
-          <Image
+          <MediaImage
             className="project-card__preview"
             src={project.gallery[0]}
             width={1440}
             height={900}
+            aspectRatio="16 / 10"
+            sizes="(max-width: 768px) calc(100vw - 2.5rem), 420px"
             alt={project.galleryCaptions?.[0] ?? `${project.title} 界面预览`}
+            priority
           />
         )}
       </article>
@@ -68,11 +74,9 @@ export function ProjectCard({
     (technology) => !isPendingValue(technology),
   );
   const hasYear = !isPendingValue(project.year);
-  const meta = [
-    project.category,
-    getProjectStatusLabel(project.status),
-    hasYear ? project.year : null,
-  ].filter(Boolean);
+  const statusLabel = getProjectStatusLabel(project.status);
+  const statusIsAbnormal = isAbnormalProjectStatus(project.status);
+  const hasSecondaryActions = !feature && (project.demo || project.github);
 
   return (
     <article className={`project-card project-card--${variant}`}>
@@ -83,7 +87,10 @@ export function ProjectCard({
       ) : null}
       <div className="project-card__body">
         <h3>
-          <Link href={`/projects/${project.slug}`}>
+          <Link
+            className="project-card__primary-link"
+            href={`/projects/${project.slug}`}
+          >
             {project.title}
             <span className="project-card__arrow" aria-hidden="true">
               →
@@ -95,9 +102,17 @@ export function ProjectCard({
         </p>
         {!feature && (
           <p className="project-card__meta">
-            {meta.map((item) => (
-              <span key={item}>{item}</span>
-            ))}
+            <span>{project.category}</span>
+            <span
+              className={
+                statusIsAbnormal
+                  ? "status-badge status-badge--warning"
+                  : undefined
+              }
+            >
+              {statusLabel}
+            </span>
+            {hasYear ? <span>{project.year}</span> : null}
           </p>
         )}
         {publicTechnologies.length ? (
@@ -107,43 +122,42 @@ export function ProjectCard({
             ))}
           </div>
         ) : null}
-        <div className="project-card__actions">
-          <Link className="text-link" href={`/projects/${project.slug}`}>
-            查看详情 <span aria-hidden="true">→</span>
-          </Link>
-          {!feature && project.demo ? (
-            isInternalHref(project.demo) ? (
-              isStandaloneSubsiteHref(project.demo) ? (
-                <a className="text-link" href={project.demo}>
-                  在线体验 <span aria-hidden="true">→</span>
-                </a>
+        {hasSecondaryActions ? (
+          <div className="project-card__actions">
+            {project.demo ? (
+              isInternalHref(project.demo) ? (
+                isStandaloneSubsiteHref(project.demo) ? (
+                  <a className="text-link" href={project.demo}>
+                    在线体验 <span aria-hidden="true">→</span>
+                  </a>
+                ) : (
+                  <Link className="text-link" href={project.demo}>
+                    在线体验 <span aria-hidden="true">→</span>
+                  </Link>
+                )
               ) : (
-                <Link className="text-link" href={project.demo}>
-                  在线体验 <span aria-hidden="true">→</span>
-                </Link>
+                <a
+                  className="text-link"
+                  href={project.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  在线体验 <span aria-hidden="true">↗</span>
+                </a>
               )
-            ) : (
+            ) : null}
+            {project.github ? (
               <a
                 className="text-link"
-                href={project.demo}
+                href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                在线体验 <span aria-hidden="true">↗</span>
+                查看源码 <span aria-hidden="true">↗</span>
               </a>
-            )
-          ) : null}
-          {!feature && project.github ? (
-            <a
-              className="text-link"
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              查看源码 <span aria-hidden="true">↗</span>
-            </a>
-          ) : null}
-        </div>
+            ) : null}
+          </div>
+        ) : null}
       </div>
     </article>
   );

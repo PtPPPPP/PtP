@@ -47,10 +47,13 @@ export default function HomePage() {
             aria-labelledby="spotlight-heading"
           >
             <h2 id="spotlight-heading">近期项目</h2>
-            <div className="home-section__content">
+            <div className="home-section__content home-spotlight__card">
               <div className="home-spotlight__header">
                 <h3>
-                  <Link href={`/projects/${spotlightProject.slug}`}>
+                  <Link
+                    className="home-spotlight__primary-link"
+                    href={`/projects/${spotlightProject.slug}`}
+                  >
                     {spotlightProject.title}
                     <span className="project-card__arrow" aria-hidden="true">
                       →
@@ -71,14 +74,8 @@ export default function HomePage() {
                   <span key={tech}>{tech}</span>
                 ))}
               </div>
-              <div className="section-action">
-                <Link
-                  className="text-link"
-                  href={`/projects/${spotlightProject.slug}`}
-                >
-                  查看项目详情 <span aria-hidden="true">→</span>
-                </Link>
-                {spotlightProject.github ? (
+              {spotlightProject.github ? (
+                <div className="section-action">
                   <a
                     className="text-link"
                     href={spotlightProject.github}
@@ -87,14 +84,14 @@ export default function HomePage() {
                   >
                     查看源码 <span aria-hidden="true">↗</span>
                   </a>
-                ) : null}
-              </div>
+                </div>
+              ) : null}
             </div>
           </section>
         </div>
       ) : null}
       <section className="home-contact" aria-labelledby="contact-heading">
-        <SectionHeading id="contact-heading" title="联系我" />
+        <SectionHeading id="contact-heading" title="联系方式" />
         <ContactLinks />
       </section>
     </Container>

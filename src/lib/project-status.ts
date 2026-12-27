@@ -13,3 +13,7 @@ const statusLabels: Record<ProjectStatus, string> = {
 export function getProjectStatusLabel(status: ProjectStatus): string {
   return statusLabels[status];
 }
+
+export function isAbnormalProjectStatus(status: ProjectStatus): boolean {
+  return status === "pending-details" || status === "archived";
+}

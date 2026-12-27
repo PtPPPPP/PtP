@@ -24,7 +24,7 @@ export default function ErrorPage({
       <p>可以重试一次；如果反复出现，请通过联系页面告知我。</p>
       <div className="case-study__links">
         <button className="button button--primary" onClick={reset} type="button">
-          重试
+          重新加载
         </button>
         <Button href="/" variant="secondary">
           返回首页 <span aria-hidden="true">→</span>

@@ -28,6 +28,12 @@ export function BlogFilter({ posts }: { posts: BlogListItem[] }) {
     });
   }, [category, posts, query]);
 
+  const hasActiveFilter = query !== "" || category !== "全部";
+  const resetFilters = () => {
+    setQuery("");
+    setCategory("全部");
+  };
+
   return (
     <div>
       <FilterControls
@@ -51,6 +57,8 @@ export function BlogFilter({ posts }: { posts: BlogListItem[] }) {
         <EmptyState
           title="没有匹配的文章"
           description="换一个关键词或分类再试试。"
+          actionLabel={hasActiveFilter ? "重置筛选" : undefined}
+          onAction={hasActiveFilter ? resetFilters : undefined}
         />
       )}
     </div>

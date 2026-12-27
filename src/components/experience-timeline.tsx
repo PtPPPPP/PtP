@@ -12,7 +12,14 @@ export function ExperienceTimeline({
   return (
     <ol className={`timeline ${compact ? "timeline--compact" : ""}`}>
       {items.map((item) => (
-        <li key={item.id}>
+        <li
+          key={item.id}
+          className={
+            item.href
+              ? "timeline__item timeline__item--clickable"
+              : "timeline__item"
+          }
+        >
           <div className="timeline__period">
             <span>{item.type}</span>
             {!isPendingValue(item.period) ? <p>{item.period}</p> : null}
@@ -21,19 +28,21 @@ export function ExperienceTimeline({
             <p className="timeline__organization">{item.organization}</p>
             <h3>
               {item.href ? (
-                <Link href={item.href}>{item.title}</Link>
+                <Link className="timeline__primary-link" href={item.href}>
+                  {item.title}
+                  <span className="project-card__arrow" aria-hidden="true">
+                    →
+                  </span>
+                </Link>
               ) : (
                 item.title
               )}
             </h3>
             <p>{item.description}</p>
-            {item.href ? (
-              <Link className="text-link" href={item.href}>
-                查看项目与验证材料 <span aria-hidden="true">→</span>
-              </Link>
-            ) : null}
             {item.pending ? (
-              <span className="pending-label">部分信息待补充</span>
+              <span className="pending-label status-badge status-badge--warning">
+                部分信息待补充
+              </span>
             ) : null}
           </div>
         </li>

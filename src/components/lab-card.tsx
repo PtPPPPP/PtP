@@ -16,7 +16,13 @@ export function LabCard({
       <div className="lab-card__body">
         <div className="lab-card__heading">
           <h2>
-            <a href={project.href} target="_blank" rel="noopener noreferrer">
+            <a
+              className="lab-card__primary-link"
+              href={project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="在新标签页打开"
+            >
               {project.title}
               <span className="lab-card__arrow" aria-hidden="true">
                 ↗
@@ -32,23 +38,13 @@ export function LabCard({
               <li key={technology}>{technology}</li>
             ))}
           </ul>
-          <div className="lab-card__actions">
-            {project.detailHref ? (
+          {project.detailHref ? (
+            <div className="lab-card__actions">
               <Link className="text-link" href={project.detailHref}>
                 查看详情 <span aria-hidden="true">→</span>
               </Link>
-            ) : null}
-            <a
-              className="text-link"
-              href={project.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`打开项目：${project.title}（新标签页）`}
-            >
-              打开项目
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
+            </div>
+          ) : null}
         </div>
       </div>
     </article>

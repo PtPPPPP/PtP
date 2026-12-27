@@ -81,13 +81,13 @@ describe("关键页面渲染", () => {
     expect(
       screen.getByText("北京信息科技大学自动化专业学生"),
     ).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: "联系我" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "联系方式" })).toBeInTheDocument();
     expect(screen.queryByText("测试开发 / 产品经理")).not.toBeInTheDocument();
     expect(
       screen.queryByRole("region", { name: "求职方向" }),
     ).not.toBeInTheDocument();
     expect(screen.getByText("2027 届 · 全职求职")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "简历概览" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "查看简历" })).toHaveAttribute(
       "href",
       "/resume",
     );
@@ -111,7 +111,7 @@ describe("关键页面渲染", () => {
       "/images/projects/signal-hunt.jpg",
     );
     expect(
-      lead.getByRole("link", { name: "查看项目详情" }),
+      lead.getByRole("link", { name: /SIGNAL-HUNT/ }),
     ).toHaveAttribute("href", "/projects/signal-hunt");
     expect(
       lead.getByRole("link", { name: "看抽奖中断后如何恢复" }),
@@ -120,7 +120,7 @@ describe("关键页面渲染", () => {
       "href",
       "https://lottery.berl1n.xyz/display",
     );
-    expect(lead.getAllByRole("link")).toHaveLength(4);
+    expect(lead.getAllByRole("link")).toHaveLength(3);
     expect(
       featured.getByText(/我负责网页搭建.*导航.*响应式/),
     ).toBeInTheDocument();
@@ -151,7 +151,7 @@ describe("关键页面渲染", () => {
     ).toBeInTheDocument();
     expect(spotlight.getByText("2026.12")).toBeInTheDocument();
     expect(
-      spotlight.getByRole("link", { name: "查看项目详情" }),
+      spotlight.getByRole("link", { name: /zfc-prism/ }),
     ).toHaveAttribute("href", "/projects/zfc-prism");
     expect(spotlight.getByRole("link", { name: "查看源码" })).toHaveAttribute(
       "href",
@@ -212,16 +212,14 @@ describe("关键页面渲染", () => {
         screen.getByRole("heading", { level: 2, name: project.title }),
       ).toBeInTheDocument();
       expect(
-        screen.getByRole("link", {
-          name: `打开项目：${project.title}（新标签页）`,
-        }),
+        screen.getByRole("link", { name: project.title }),
       ).toHaveAttribute("href", project.href);
     }
     expect(
       screen
         .getAllByRole("link")
         .filter((link) => link.getAttribute("target") === "_blank"),
-    ).toHaveLength(labProjects.length * 2);
+    ).toHaveLength(labProjects.length);
   });
 
   it("经历页展示已确认教育信息与四个精选项目时间线", () => {
@@ -229,17 +227,15 @@ describe("关键页面渲染", () => {
     expect(screen.getByText("预计 2027 年毕业")).toBeInTheDocument();
     expect(screen.getByText("2026.08 – 2026.12")).toBeInTheDocument();
     expect(
-      screen.getAllByRole("link", { name: /查看项目与验证材料/ }),
-    ).toHaveLength(4);
-    expect(
-      screen.getByRole("link", { name: "OKX 量化研究与回测系统" }),
+      screen.getByRole("link", { name: /OKX 量化研究与回测系统/ }),
     ).toHaveAttribute("href", "/projects/okx");
     expect(screen.queryByText(/时间待补充/)).not.toBeInTheDocument();
     expect(screen.queryByText("实习与其他实践经历")).not.toBeInTheDocument();
     expect(
       screen
-        .getAllByRole("link", { name: /查看项目与验证材料/ })
-        .map((link) => link.getAttribute("href")),
+        .getAllByRole("listitem")
+        .map((item) => item.querySelector("h3 a")?.getAttribute("href"))
+        .filter(Boolean),
     ).toEqual([
       "/projects/snn-community-website",
       "/projects/signal-hunt",

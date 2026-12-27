@@ -17,7 +17,7 @@ export default function BlogPage() {
   return (
     <Container className="page-shell">
       <PageIntro
-        title="学习记录"
+        title="文章"
         englishTitle="Notes"
         description="记录项目中的技术选择、实践过程与学习笔记。"
       />

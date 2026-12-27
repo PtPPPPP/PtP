@@ -28,7 +28,7 @@ export function HomeIntro() {
             <Mail size={16} aria-hidden="true" /> 联系我
           </Link>
           <Link className="text-link" href="/resume">
-            <FileText size={16} aria-hidden="true" /> 简历概览
+            <FileText size={16} aria-hidden="true" /> 查看简历
           </Link>
         </div>
       </div>

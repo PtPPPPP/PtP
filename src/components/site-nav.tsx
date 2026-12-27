@@ -31,7 +31,12 @@ export function SiteNav() {
       }
     };
     desktop.addEventListener("change", closeOnDesktop);
-    return () => desktop.removeEventListener("change", closeOnDesktop);
+    const closeOnHistory = () => setMobileMenuOpen(false);
+    window.addEventListener("popstate", closeOnHistory);
+    return () => {
+      desktop.removeEventListener("change", closeOnDesktop);
+      window.removeEventListener("popstate", closeOnHistory);
+    };
   }, []);
 
   const isCurrentRoute = (href: string) =>

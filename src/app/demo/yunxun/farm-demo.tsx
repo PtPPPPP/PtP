@@ -91,7 +91,9 @@ export function FarmDemo() {
 
   function open(form: Editor) {
     setEditor(form);
-    dialog.current?.showModal();
+    if (!dialog.current?.open) {
+      dialog.current?.showModal();
+    }
   }
 
   function close() {
@@ -195,7 +197,9 @@ export function FarmDemo() {
                   </button>
                 ) : (
                   <small
-                    className={task.due === "昨天" ? styles.expense : undefined}
+                    className={
+                      task.due === "昨天" ? styles.alertBadge : undefined
+                    }
                   >
                     {task.due === "昨天" ? "逾期 1 天" : task.due}
                   </small>
@@ -237,7 +241,7 @@ export function FarmDemo() {
                       <span>+{money(entry.income)}</span>
                     )}
                     {entry.cost === null ? (
-                      <small>费用未填</small>
+                      <small className={styles.alertBadge}>费用未填</small>
                     ) : (
                       (entry.cost > 0 || entry.kind !== "采收") && (
                         <span className={styles.expense}>
@@ -254,7 +258,14 @@ export function FarmDemo() {
         </section>
       </div>
 
-      <dialog ref={dialog} aria-labelledby="editor-title" onCancel={close}>
+      <dialog
+        ref={dialog}
+        aria-labelledby="editor-title"
+        onCancel={close}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) close();
+        }}
+      >
         {editor && (
           <FarmForm
             editor={editor}

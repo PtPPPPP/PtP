@@ -36,6 +36,12 @@ export function ProjectFilter({ projects }: { projects: ProjectListItem[] }) {
     });
   }, [category, projects, query]);
 
+  const hasActiveFilter = query !== "" || category !== "全部";
+  const resetFilters = () => {
+    setQuery("");
+    setCategory("全部");
+  };
+
   return (
     <div>
       <FilterControls
@@ -58,6 +64,8 @@ export function ProjectFilter({ projects }: { projects: ProjectListItem[] }) {
         <EmptyState
           title="没有匹配的项目"
           description="试试更短的关键词，或切换到其他分类。"
+          actionLabel={hasActiveFilter ? "重置筛选" : undefined}
+          onAction={hasActiveFilter ? resetFilters : undefined}
         />
       )}
     </div>

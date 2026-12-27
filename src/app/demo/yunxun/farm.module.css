@@ -119,6 +119,18 @@
 .farm .expense {
   color: var(--expense);
 }
+.alertBadge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--expense) 38%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--expense) 11%, transparent);
+  color: var(--expense);
+  font-weight: 500;
+  line-height: 1.4;
+}
 .columns {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
@@ -164,8 +176,14 @@
 }
 .farm li {
   min-height: 60px;
-  padding-block: 10px;
+  padding: 10px 6px;
+  margin-inline: -6px;
+  border-radius: 8px;
   gap: 12px;
+  transition: background 150ms ease;
+}
+.farm li:hover {
+  background: color-mix(in srgb, var(--tint) 55%, transparent);
 }
 .farm li + li {
   border-top: 1px solid var(--line);

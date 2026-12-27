@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
@@ -7,8 +6,10 @@ import rehypeHighlight from "rehype-highlight";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 import { BackLink } from "@/components/back-link";
+import { CodeBlock } from "@/components/code-block";
 import { Container } from "@/components/container";
 import { JsonLd } from "@/components/json-ld";
+import { MediaImage } from "@/components/media-image";
 import { ReadingProgress } from "@/components/reading-progress";
 import { TableOfContents } from "@/components/table-of-contents";
 import { getAllBlogPosts, getBlogPostBySlug } from "@/lib/content";
@@ -87,7 +88,11 @@ export default async function BlogPostPage({
               <span>更新于 {post.updated}</span>
             ) : null}
             <span>{post.readingTime}</span>
-            {post.sample ? <strong>示例文章</strong> : null}
+            {post.sample ? (
+              <span className="status-badge status-badge--warning">
+                示例文章
+              </span>
+            ) : null}
           </div>
           <h1>{post.title}</h1>
           <p>{post.description}</p>
@@ -108,14 +113,17 @@ export default async function BlogPostPage({
               remarkPlugins={[remarkGfm]}
               rehypePlugins={[rehypeSlug, rehypeHighlight]}
               components={{
+                pre: (props) => <CodeBlock {...props} />,
                 img: ({ src, alt }) =>
                   typeof src === "string" ? (
-                    <Image
+                    <MediaImage
                       src={src}
                       alt={alt ?? ""}
                       width={1200}
                       height={675}
+                      aspectRatio="16 / 9"
                       sizes="(max-width: 768px) calc(100vw - 2rem), 720px"
+                      className="prose-media"
                     />
                   ) : null,
               }}

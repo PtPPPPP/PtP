@@ -13,7 +13,11 @@ export function BlogCard({ post }: { post: BlogListItem }) {
       </div>
       <div className="blog-card__main">
         <div className="blog-card__copy">
-          {post.sample ? <span className="sample-label">示例文章</span> : null}
+          {post.sample ? (
+            <span className="sample-label status-badge status-badge--warning">
+              示例文章
+            </span>
+          ) : null}
           <h3>
             <Link href={`/blog/${post.slug}`}>{post.title}</Link>
           </h3>

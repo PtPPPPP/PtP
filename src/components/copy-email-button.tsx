@@ -1,5 +1,6 @@
 "use client";
 
+import { Check, Copy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 export function CopyEmailButton({ email }: { email: string }) {
@@ -30,7 +31,12 @@ export function CopyEmailButton({ email }: { email: string }) {
       onClick={handleCopy}
       aria-label={copied ? `已复制邮箱 ${email}` : `复制邮箱 ${email}`}
     >
-      <span aria-live="polite">{copied ? "已复制" : "复制"}</span>
+      {copied ? (
+        <Check size={13} aria-hidden="true" />
+      ) : (
+        <Copy size={13} aria-hidden="true" />
+      )}
+      <span aria-live="polite">{copied ? "已复制" : "复制邮箱"}</span>
     </button>
   );
 }

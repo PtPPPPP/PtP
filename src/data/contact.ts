@@ -3,7 +3,7 @@ export const contactLinks = [
     label: "邮箱",
     value: "1074897559@qq.com",
     href: "mailto:1074897559@qq.com",
-    description: "通过邮件联系我。",
+    description: "",
   },
   {
     label: "GitHub",

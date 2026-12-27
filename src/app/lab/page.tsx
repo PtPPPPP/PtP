@@ -18,7 +18,7 @@ export default function LabPage() {
       <PageIntro
         title="实验室"
         englishTitle="Lab"
-        description="主业之外制作或自托管部署的一些独立网页项目：涵盖田径与 F1 数据交互、旅行协作工具等。每个项目都部署在独立站点，点击后在新标签页打开。"
+        description="主业之外制作或自托管部署的独立网页项目，均托管于外部站点。"
       />
       <section className="lab-index" aria-label="网页项目">
         {labProjects.map((project, index) => (

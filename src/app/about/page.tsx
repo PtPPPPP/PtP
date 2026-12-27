@@ -34,7 +34,7 @@ export default function AboutPage() {
   return (
     <Container className="page-shell about-page">
       <PageIntro
-        title="关于我"
+        title="关于"
         englishTitle="About"
         description={`${profile.role}，${profile.graduation}。${profile.introduction}`}
       />
@@ -61,7 +61,7 @@ export default function AboutPage() {
       </section>
       <div className="section-action">
         <Link className="text-link" href="/experience">
-          学习与经历 <span aria-hidden="true">→</span>
+          查看学习与经历 <span aria-hidden="true">→</span>
         </Link>
         <Link className="text-link" href="/contact">
           联系我 <span aria-hidden="true">→</span>
